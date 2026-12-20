@@ -1,0 +1,117 @@
+{
+  "expo": {
+    "name": "Together",
+    "slug": "together",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "together",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F6F5F1",
+    "ios": {
+      "bundleIdentifier": "app.together.life",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSFaceIDUsageDescription": "Together uses Face ID to unlock private notes and the app."
+      }
+    },
+    "android": {
+      "package": "app.together.life",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#2457D6",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.VIBRATE",
+        "android.permission.NFC",
+        "android.permission.TRANSMIT_IR",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.ACTIVITY_RECOGNITION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F6F5F1",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "usesCleartextTraffic": false
+          }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Together uses the camera to scan codes, bills and documents.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Together lets you attach photos to notes.",
+          "cameraPermission": "Together lets you take photos for your notes."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Together records voice notes."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Together uses Face ID to unlock private notes and the app."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#2457D6",
+          "defaultChannel": "reminders"
+        }
+      ],
+      "expo-sqlite",
+      [
+        "react-native-nfc-manager",
+        {
+          "nfcPermission": "Together writes NFC stickers that open your lists."
+        }
+      ],
+      "./plugins/withReleaseSigning"
+    ],
+    "experiments": {
+      "reactCompiler": true
+    }
+  }
+}

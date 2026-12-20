@@ -1,0 +1,721 @@
+{
+  "version": 1,
+  "locale": "en",
+  "strings": {
+    "app": {
+      "name": "Together",
+      "tagline": "Your everyday life companion"
+    },
+    "flags": {
+      "remote": true,
+      "nfc": true
+    },
+    "common": {
+      "add": "Add",
+      "back": "Back",
+      "cancel": "Cancel",
+      "close": "Close",
+      "delete": "Delete",
+      "more": "More options",
+      "pause": "Pause",
+      "play": "Play",
+      "remove": "Remove",
+      "save": "Save",
+      "seeAll": "See all"
+    },
+    "dates": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "yesterday": "Yesterday",
+      "justNow": "Just now",
+      "minutesAgo": "{n} min ago",
+      "hoursAgo": "{n} h ago",
+      "daysAgo": "{n} d ago"
+    },
+    "tabs": {
+      "home": "Home",
+      "notes": "Notes",
+      "create": "Create",
+      "spaces": "Spaces",
+      "tools": "Tools"
+    },
+    "onboarding": {
+      "skip": "Skip",
+      "next": "Continue",
+      "start": "Get started",
+      "privacy": "Everything stays on your phone unless you choose to share it.",
+      "slides": [
+        {
+          "icon": "NotebookPen",
+          "color": "blue",
+          "title": "Notes and lists, done right",
+          "body": "Capture thoughts, shopping lists and tasks. Add photos, voice notes and reminders, and lock private notes with your fingerprint."
+        },
+        {
+          "icon": "Users",
+          "color": "green",
+          "title": "Share life with the people in it",
+          "body": "Create spaces for family, trips and friends. Share lists and split expenses without anyone needing an account."
+        },
+        {
+          "icon": "ScanLine",
+          "color": "amber",
+          "title": "Scan anything",
+          "body": "Turn bills, documents and QR codes into notes, expenses and PDFs in a single tap."
+        },
+        {
+          "icon": "Wrench",
+          "color": "rose",
+          "title": "Handy tools, built in",
+          "body": "Use your phone as a TV remote, tap NFC stickers to open lists, and send things to nearby friends."
+        }
+      ],
+      "name": {
+        "title": "What should we call you?",
+        "body": "Your name appears in shared spaces and expense splits.",
+        "placeholder": "Your name"
+      }
+    },
+    "home": {
+      "friend": "there",
+      "greeting": {
+        "morning": "Good morning, {name}",
+        "afternoon": "Good afternoon, {name}",
+        "evening": "Good evening, {name}"
+      },
+      "stats": {
+        "tasks": "Open tasks",
+        "reminders": "Due today",
+        "owed": "You're owed",
+        "owe": "You owe"
+      },
+      "quick": {
+        "title": "Quick actions",
+        "scan": "Scan",
+        "voice": "Voice note",
+        "expense": "Expense",
+        "list": "New list"
+      },
+      "reminders": {
+        "title": "Reminders"
+      },
+      "tasks": {
+        "title": "Up next"
+      },
+      "activity": {
+        "title": "Recent activity",
+        "note": "Note updated",
+        "list": "List updated",
+        "expense": "Expense · {amount}"
+      },
+      "empty": {
+        "title": "A calm start",
+        "body": "Create your first note, scan a bill or set up a shared space. Use the plus button below."
+      }
+    },
+    "create": {
+      "title": "Create",
+      "options": {
+        "note": {
+          "title": "Note",
+          "body": "Write something down"
+        },
+        "list": {
+          "title": "Checklist",
+          "body": "Shopping, tasks, packing"
+        },
+        "expense": {
+          "title": "Expense",
+          "body": "Track or split a cost"
+        },
+        "scan": {
+          "title": "Scan",
+          "body": "QR codes, bills and documents"
+        },
+        "voice": {
+          "title": "Voice note",
+          "body": "Record a quick memo"
+        },
+        "space": {
+          "title": "Shared space",
+          "body": "Family, trip or friends"
+        }
+      }
+    },
+    "notes": {
+      "title": "Notes",
+      "subtitle": "{count} items",
+      "search": "Search notes and lists",
+      "filters": {
+        "all": "All",
+        "notes": "Notes",
+        "lists": "Lists",
+        "pinned": "Pinned",
+        "reminders": "Reminders",
+        "locked": "Locked"
+      },
+      "empty": {
+        "title": "Nothing here yet",
+        "body": "Your notes and checklists will appear here. They work fully offline.",
+        "newNote": "New note",
+        "newList": "New list"
+      },
+      "noResults": {
+        "title": "No matches",
+        "body": "Try a different word or clear the filter."
+      },
+      "untitled": "Untitled note",
+      "untitledList": "Untitled list",
+      "lockedPreview": "Locked note",
+      "progress": "{done}/{total}",
+      "edited": "Edited {when}",
+      "notFound": "This note is no longer available",
+      "titlePlaceholder": "Title",
+      "titleListPlaceholder": "List name",
+      "bodyPlaceholder": "Start writing…",
+      "addItem": "Add item",
+      "itemLabel": "List item",
+      "completed": "Completed · {count}",
+      "pin": "Pin",
+      "readAloud": "Read aloud",
+      "toolbar": {
+        "reminder": "Reminder",
+        "photo": "Photo",
+        "camera": "Camera",
+        "file": "Attach file",
+        "voice": "Voice note"
+      },
+      "menu": {
+        "color": "Colour",
+        "lock": "Lock with biometrics",
+        "unlock": "Remove lock",
+        "history": "Version history",
+        "share": "Share as text",
+        "toList": "Convert to checklist",
+        "toNote": "Convert to note",
+        "delete": "Delete"
+      },
+      "delete": {
+        "title": "Delete this note?",
+        "body": "This can't be undone."
+      },
+      "history": {
+        "title": "Version history",
+        "empty": "Versions are saved automatically as you edit.",
+        "restoreTitle": "Restore this version?",
+        "restoreBody": "Your current text is saved as a version first, so nothing is lost.",
+        "restore": "Restore"
+      }
+    },
+    "attachments": {
+      "voiceNote": "Voice note"
+    },
+    "reminder": {
+      "title": "Remind me",
+      "pick": "Pick date and time",
+      "remove": "Remove reminder",
+      "set": "Set reminder",
+      "presets": {
+        "later": "Later today",
+        "tomorrow": "Tomorrow morning",
+        "nextWeek": "Next week"
+      },
+      "noPermission": {
+        "title": "Notifications are off",
+        "body": "Allow notifications for Together in system settings to get reminders."
+      }
+    },
+    "notifications": {
+      "channelName": "Reminders",
+      "untitled": "Reminder",
+      "body": "Tap to open"
+    },
+    "lock": {
+      "title": "Together is locked",
+      "body": "Verify it's you to continue.",
+      "unlock": "Unlock",
+      "prompt": "Unlock Together",
+      "notePromptShort": "Unlock this note",
+      "noteSetPrompt": "Verify to lock this note",
+      "enablePrompt": "Verify to turn on app lock"
+    },
+    "spaces": {
+      "title": "Spaces",
+      "subtitle": "Shared places for the people in your life",
+      "new": "New space",
+      "create": "Create space",
+      "counts": "{notes} notes · {expenses} expenses",
+      "me": "Me",
+      "you": "You",
+      "memberCount": "{count} people",
+      "templatesTitle": "Start from a template",
+      "templates": [
+        {
+          "key": "family",
+          "icon": "House",
+          "color": "green",
+          "name": "My Family",
+          "hint": "Groceries, bills, reminders"
+        },
+        {
+          "key": "trip",
+          "icon": "Plane",
+          "color": "amber",
+          "name": "Trip",
+          "hint": "Expenses, itinerary, photos"
+        },
+        {
+          "key": "friends",
+          "icon": "PartyPopper",
+          "color": "rose",
+          "name": "Friends",
+          "hint": "Plans, events, shared files"
+        },
+        {
+          "key": "home",
+          "icon": "Wrench",
+          "color": "teal",
+          "name": "My Home",
+          "hint": "Maintenance and shopping"
+        },
+        {
+          "key": "study",
+          "icon": "GraduationCap",
+          "color": "blue",
+          "name": "Study Group",
+          "hint": "Notes, assignments, documents"
+        },
+        {
+          "key": "couple",
+          "icon": "Heart",
+          "color": "rose",
+          "name": "Us",
+          "hint": "Wishlists, plans and shared costs"
+        }
+      ],
+      "empty": {
+        "title": "Create your first space",
+        "body": "A space is a shared place for notes, lists and expenses. Share it with a QR code, no sign-up needed.",
+        "cta": "New space"
+      },
+      "notFound": "This space is no longer available",
+      "form": {
+        "name": "Space name",
+        "namePlaceholder": "e.g. Goa trip",
+        "color": "Colour",
+        "people": "People",
+        "addPerson": "Add a person",
+        "peopleHint": "You can share the space later so they get their own copy."
+      },
+      "tabs": {
+        "notes": "Notes",
+        "expenses": "Expenses",
+        "people": "People"
+      },
+      "addNote": "Add note",
+      "addList": "Add list",
+      "addExpense": "Add expense",
+      "notes": {
+        "emptyTitle": "No notes yet",
+        "emptyBody": "Add a shopping list, plan or any note to this space."
+      },
+      "expenses": {
+        "total": "Total spent",
+        "settledUp": "Settled up",
+        "youAreOwed": "You're owed {amount}",
+        "youOwe": "You owe {amount}",
+        "pays": "{from} pays {to}",
+        "allSettled": "Everyone is settled up",
+        "history": "Expenses",
+        "paidBy": "Paid by {name} · {date}",
+        "yourShare": "Your share {amount}",
+        "emptyTitle": "No expenses yet",
+        "emptyBody": "Add a bill and Together works out who owes what.",
+        "isOwed": "is owed {amount}",
+        "owes": "owes {amount}"
+      },
+      "settle": {
+        "cta": "Settle",
+        "title": "Record payment?",
+        "body": "{from} paid {to} {amount}.",
+        "confirm": "Record"
+      },
+      "people": {
+        "add": "Add person",
+        "invite": "Invite with QR or file",
+        "remove": "Remove from space",
+        "thisIsMe": "This is me"
+      },
+      "delete": {
+        "cta": "Delete space",
+        "title": "Delete space?",
+        "body": "“{name}” and everything in it will be deleted from this phone."
+      }
+    },
+    "expenses": {
+      "new": "New expense",
+      "edit": "Edit expense",
+      "add": "Add expense",
+      "amount": "Amount",
+      "what": "What was it for?",
+      "whatPlaceholder": "e.g. Dinner at Toscana",
+      "category": "Category",
+      "where": "Add to",
+      "personal": "Personal",
+      "paidBy": "Paid by",
+      "splitBetween": "Split between",
+      "modes": {
+        "equal": "Equally",
+        "exact": "Amounts",
+        "percent": "Percent"
+      },
+      "splitOk": "Split adds up",
+      "percentLeft": "{value}% left to assign",
+      "amountLeft": "{amount} left to assign",
+      "scanBill": "Scan a bill",
+      "delete": {
+        "title": "Delete expense?",
+        "body": "This will update everyone's balances."
+      },
+      "categoryList": [
+        {
+          "key": "food",
+          "icon": "Utensils",
+          "label": "Food"
+        },
+        {
+          "key": "groceries",
+          "icon": "ShoppingCart",
+          "label": "Groceries"
+        },
+        {
+          "key": "travel",
+          "icon": "Plane",
+          "label": "Travel"
+        },
+        {
+          "key": "stay",
+          "icon": "BedDouble",
+          "label": "Stay"
+        },
+        {
+          "key": "fun",
+          "icon": "Ticket",
+          "label": "Fun"
+        },
+        {
+          "key": "bills",
+          "icon": "Receipt",
+          "label": "Bills"
+        },
+        {
+          "key": "shopping",
+          "icon": "ShoppingBag",
+          "label": "Shopping"
+        },
+        {
+          "key": "other",
+          "icon": "CircleEllipsis",
+          "label": "Other"
+        }
+      ],
+      "report": {
+        "title": "Spending",
+        "prev": "Previous month",
+        "next": "Next month",
+        "spent": "Your spending",
+        "byCategory": "By category",
+        "transactions": "Transactions",
+        "emptyTitle": "No spending this month",
+        "emptyBody": "Add an expense to see your monthly report."
+      }
+    },
+    "scan": {
+      "modes": {
+        "code": "Code",
+        "text": "Text",
+        "doc": "Document"
+      },
+      "hint": {
+        "code": "Point at a QR code or barcode",
+        "text": "Frame the text and tap capture",
+        "doc": "Capture each page, then make a PDF"
+      },
+      "torch": "Flashlight",
+      "gallery": "Choose from gallery",
+      "capture": "Capture",
+      "pages": "{count} pages",
+      "makePdf": "Make PDF",
+      "pdfReady": "Your PDF",
+      "permission": {
+        "title": "Camera access",
+        "body": "Together uses the camera to scan codes, bills and documents. Images are processed on your phone.",
+        "allow": "Allow camera"
+      },
+      "result": {
+        "together": "Shared space",
+        "togetherInvalid": "This code isn't a valid Together space.",
+        "url": "Link",
+        "wifi": "Wi-Fi network",
+        "contact": "Contact",
+        "phone": "Phone number",
+        "email": "Email",
+        "text": "Text found",
+        "noText": "No text found",
+        "noTextBody": "Try again with better light and hold the phone steady.",
+        "ocrUnsupported": "Text recognition isn't available on this device.",
+        "password": "Password"
+      },
+      "actions": {
+        "import": "Add to my spaces",
+        "open": "Open",
+        "copyPassword": "Copy password",
+        "toNote": "Save as note",
+        "toList": "Save as checklist",
+        "toExpense": "Add as expense",
+        "toExpenseAmount": "Add as expense ({amount})",
+        "translate": "Translate",
+        "copy": "Copy",
+        "share": "Share",
+        "again": "Scan again"
+      }
+    },
+    "voice": {
+      "title": "Voice note",
+      "idle": "Tap to start recording",
+      "recording": "Recording…",
+      "recorded": "Ready to save",
+      "start": "Start recording",
+      "stop": "Stop recording",
+      "save": "Save voice note",
+      "discard": "Discard",
+      "noteName": "Voice note · {date}",
+      "permission": {
+        "title": "Microphone access",
+        "body": "Allow microphone access in system settings to record voice notes."
+      }
+    },
+    "share": {
+      "title": "Share space",
+      "body": "Scan this code on another phone with Together, or send the space as a file. Both devices stay in sync whenever you share again.",
+      "tooLarge": "This space is too large for a single QR code. Send it as a file instead.",
+      "sendFile": "Send as file",
+      "copy": "Copy as text",
+      "copied": "Copied",
+      "unavailable": "Sharing isn't available on this device.",
+      "privacy": "Locked notes are never included."
+    },
+    "import": {
+      "title": "Receive",
+      "scanTitle": "Scan a code",
+      "scanBody": "Ask your friend to open a space, tap share, and show you the code.",
+      "scanCta": "Open scanner",
+      "fileTitle": "From a file or text",
+      "fileBody": "Open a .together file you received, or paste the copied text.",
+      "fileCta": "Choose file",
+      "pasteLabel": "Pasted text",
+      "paste": "Paste",
+      "go": "Import",
+      "invalid": "That doesn't look like a Together space.",
+      "whoAreYou": "Which one is you?",
+      "whoAreYouBody": "Pick your name in “{name}” so balances show correctly."
+    },
+    "nearby": {
+      "title": "Nearby sharing",
+      "intro": "Share with friends on Android or iPhone without uploading anything to the cloud.",
+      "send": "Send",
+      "receive": "Receive",
+      "receiveBody": "Scan a code from another phone or open a file you received.",
+      "scan": "Scan code",
+      "importFile": "Open file",
+      "space": {
+        "title": "A shared space",
+        "body": "Notes, lists and expenses via QR code or file.",
+        "none": "Create a space first to share it."
+      },
+      "files": {
+        "title": "Photos and files",
+        "body": "Send anything using your phone's nearby share, Bluetooth or any app.",
+        "cta": "Choose a file"
+      },
+      "wifi": {
+        "title": "Wi-Fi details",
+        "body": "Let guests join your Wi-Fi by scanning a code.",
+        "ssid": "Network name",
+        "password": "Password",
+        "wpa": "Password",
+        "open": "Open network"
+      },
+      "roadmap": "Direct phone-to-phone transfer over Wi-Fi Direct is coming in a future update."
+    },
+    "remote": {
+      "title": "TV remote",
+      "beta": "Beta",
+      "brand": "TV brand",
+      "vol": "Vol",
+      "ch": "Ch",
+      "note": "Point your phone's IR sensor at the TV",
+      "brands": {
+        "samsung": "Samsung",
+        "lg": "LG",
+        "sony": "Sony"
+      },
+      "noEmitter": {
+        "title": "No infrared blaster found",
+        "body": "This phone has no built-in IR emitter. The remote works on Android phones with an IR blaster. Support for Wi-Fi remotes and external IR adapters is planned."
+      },
+      "keys": {
+        "power": "Power",
+        "source": "Input",
+        "volUp": "Volume up",
+        "volDown": "Volume down",
+        "mute": "Mute",
+        "chUp": "Channel up",
+        "chDown": "Channel down",
+        "up": "Up",
+        "down": "Down",
+        "left": "Left",
+        "right": "Right",
+        "ok": "OK",
+        "back": "Back",
+        "home": "Home",
+        "menu": "Menu"
+      }
+    },
+    "nfc": {
+      "title": "NFC shortcuts",
+      "intro": "Write a cheap NFC sticker once, then tap it with any phone to jump straight to a list, a space or your remote.",
+      "pick": "Choose what the sticker opens",
+      "writing": {
+        "title": "Hold your phone to the sticker",
+        "body": "Writing “{name}”. Keep the sticker against the back of your phone."
+      },
+      "success": {
+        "title": "Sticker ready",
+        "body": "Tap it with your phone to open Together."
+      },
+      "unsupported": {
+        "badge": "Not available",
+        "body": "This device doesn't support NFC, or NFC is switched off in system settings."
+      },
+      "targets": {
+        "remote": "TV remote",
+        "remoteHint": "Open the remote",
+        "expenses": "Spending report",
+        "expensesHint": "See this month's spending",
+        "space": "Space",
+        "note": "Note",
+        "list": "Checklist"
+      },
+      "ideas": {
+        "title": "Ideas",
+        "fridge": {
+          "where": "Fridge",
+          "what": "Open the family grocery list"
+        },
+        "desk": {
+          "where": "Study table",
+          "what": "Open your study notes"
+        },
+        "kitchen": {
+          "where": "Kitchen",
+          "what": "Open saved recipes"
+        },
+        "car": {
+          "where": "Car",
+          "what": "Open your travel space"
+        },
+        "tv": {
+          "where": "Living room",
+          "what": "Open the TV remote"
+        },
+        "bed": {
+          "where": "Bedside table",
+          "what": "Open tomorrow's tasks"
+        }
+      }
+    },
+    "tools": {
+      "title": "Tools",
+      "subtitle": "Handy utilities that work on their own",
+      "groups": {
+        "capture": "Capture",
+        "share": "Share",
+        "device": "Devices"
+      },
+      "items": {
+        "scanner": {
+          "title": "Scanner",
+          "body": "QR codes, text, documents, PDFs",
+          "badge": ""
+        },
+        "voice": {
+          "title": "Voice notes",
+          "body": "Record and attach memos",
+          "badge": ""
+        },
+        "expenses": {
+          "title": "Spending",
+          "body": "Monthly reports and trends",
+          "badge": ""
+        },
+        "nearby": {
+          "title": "Nearby sharing",
+          "body": "Send spaces, files and Wi-Fi",
+          "badge": ""
+        },
+        "import": {
+          "title": "Receive",
+          "body": "Open a shared space or file",
+          "badge": ""
+        },
+        "remote": {
+          "title": "TV remote",
+          "body": "Use your phone's IR blaster",
+          "badge": "Beta"
+        },
+        "nfc": {
+          "title": "NFC shortcuts",
+          "body": "Tap a sticker to open a list",
+          "badge": ""
+        }
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "profile": "Profile",
+      "name": "Your name",
+      "currency": "Currency",
+      "privacy": "Privacy and comfort",
+      "about": "About",
+      "lock": {
+        "title": "App lock",
+        "body": "Ask for fingerprint, face or PIN when opening",
+        "unavailableTitle": "Set up screen lock first",
+        "unavailableBody": "Add a fingerprint, face or PIN in your phone's settings to use app lock."
+      },
+      "shake": {
+        "title": "Shake to undo",
+        "body": "Shake the phone to undo your last edit in a note"
+      },
+      "content": {
+        "title": "App content",
+        "body": "Texts in Together are delivered from our content service, so improvements reach you without an app update.",
+        "version": "Version {version} · {source}",
+        "refresh": "Refresh",
+        "updated": "Content updated",
+        "upToDate": "Already up to date",
+        "sources": {
+          "bundled": "built in",
+          "cache": "saved",
+          "remote": "live"
+        }
+      },
+      "version": "Version",
+      "privacyPolicy": "Privacy policy",
+      "privacyUrl": "https://hvrkarthik.github.io/together-app/privacy.html",
+      "tour": "Replay introduction",
+      "footer": "Made with care. Your data stays on this phone."
+    }
+  }
+}

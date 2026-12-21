@@ -120,7 +120,7 @@ export default function Scan() {
         </View>
         <Text variant="title" center>{t('scan.permission.title')}</Text>
         <Text variant="body" tone="muted" center style={{ maxWidth: 300 }}>{t('scan.permission.body')}</Text>
-        <Button label={t('scan.permission.allow')} onPress={requestPerm} style={{ marginTop: space.lg }} />
+        <Button label={t('scan.permission.allow')} onPress={requestPerm} style={{ marginTop: space.lg, alignSelf: 'center' }} />
         <Button label={t('common.close')} variant="ghost" onPress={() => router.back()} />
       </SafeAreaView>
     );

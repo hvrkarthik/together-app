@@ -456,7 +456,7 @@ function ToolbarBtn({ icon, label, onPress, active }: { icon: string; label: str
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  bar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.md, paddingTop: space.sm, gap: 2 },
+  bar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.xl, paddingTop: space.sm, gap: 2 },
   content: { paddingHorizontal: space.xl, paddingBottom: space.xxxl, paddingTop: space.sm },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: space.sm },
   dot: { width: 8, height: 8, borderRadius: 4 },

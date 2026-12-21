@@ -65,10 +65,10 @@ export default function Onboarding() {
           const p = paletteFor(item.color);
           return (
             <View style={[styles.page, { width, height: height || undefined }]}>
-              <View style={[styles.panel, { backgroundColor: isName ? colors.night : p.solid }]}>
+              <View style={[styles.panel, { backgroundColor: isName ? colors.brand : p.solid }]}>
                 {isName ? (
                   <View style={styles.center}>
-                    <Rings size={250} a="#FFC21A" b="#FFFFFF" />
+                    <Rings size={250} a="#FFFFFF" b={colors.ink} />
                   </View>
                 ) : (
                   <>
@@ -77,7 +77,7 @@ export default function Onboarding() {
                     </View>
                     <View style={styles.center}>
                       <View style={[styles.sq, styles.sqBack]}>
-                        <Icon name="Sparkles" size={30} color={colors.brand} strokeWidth={2} />
+                        <Icon name="Sparkles" size={30} color={colors.surface} strokeWidth={2} />
                       </View>
                       <View style={[styles.sq, styles.sqFront]}>
                         <Icon name={item.icon} size={72} color={colors.ink} strokeWidth={1.7} />
@@ -114,7 +114,7 @@ export default function Onboarding() {
             <View key={i} style={[styles.seg, i <= index && styles.segOn]} />
           ))}
         </View>
-        <Button label={last ? t('onboarding.start') : t('onboarding.next')} variant={last ? 'brand' : 'primary'} full onPress={next} />
+        <Button label={last ? t('onboarding.start') : t('onboarding.next')} variant="primary" full onPress={next} />
         {last ? <Text variant="small" tone="faint" center>{t('onboarding.privacy')}</Text> : null}
       </View>
     </SafeAreaView>
@@ -129,11 +129,11 @@ const styles = StyleSheet.create({
   panelArt: { position: 'absolute', left: -110, bottom: -120 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   sq: { width: 150, height: 150, borderRadius: 42, alignItems: 'center', justifyContent: 'center' },
-  sqBack: { position: 'absolute', backgroundColor: colors.ink, transform: [{ rotate: '10deg' }, { translateX: 38 }, { translateY: 22 }], alignItems: 'flex-end', justifyContent: 'flex-end', padding: 22 },
+  sqBack: { position: 'absolute', backgroundColor: 'rgba(255,255,255,0.28)', transform: [{ rotate: '10deg' }, { translateX: 38 }, { translateY: 22 }], alignItems: 'flex-end', justifyContent: 'flex-end', padding: 22 },
   sqFront: { backgroundColor: colors.surface, transform: [{ rotate: '-7deg' }, { translateX: -14 }] },
   copy: { flex: 1, paddingHorizontal: space.xl + 4, paddingTop: space.xxl, gap: space.md },
   footer: { paddingHorizontal: space.xl, paddingBottom: space.lg, gap: space.lg },
   progress: { flexDirection: 'row', gap: 6 },
   seg: { flex: 1, height: 4, borderRadius: 2, backgroundColor: colors.surfaceAlt },
-  segOn: { backgroundColor: colors.ink },
+  segOn: { backgroundColor: colors.brand },
 });

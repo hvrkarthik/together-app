@@ -10,7 +10,7 @@
 | `surfaceAlt` | `#F3F3F2` | tiles, inputs, grouped rows, chips |
 | space colours | blue, green, amber, rose, teal, slate | full-bleed space cards, note marks (`palette[].solid`) |
 
-**Type:** Bricolage Grotesque (700/800) for titles and big numbers, Inter for everything else. Sentence case throughout; no all-caps labels.
+**Type:** DM Sans only, in light weights: Light (300) for big amounts, Regular for body text, Medium for titles and labels; no bold. Sentence case throughout; no all-caps labels. Icons are drawn with thin strokes and softened greys (ink #1F2024, muted #5F6368, faint #80868B).
 
 **Shape:** 14 px controls, 20 px cards, 28 px hero surfaces. Lists are flat rows with hairline dividers, not boxed cards.
 

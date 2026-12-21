@@ -100,7 +100,7 @@ export default function Voice() {
             onPress={state.isRecording ? stop : start}
             style={[styles.mic, state.isRecording && { backgroundColor: colors.danger }]}
           >
-            <Icon name={state.isRecording ? 'Square' : 'Mic'} size={34} color="#fff" />
+            <Icon name={state.isRecording ? 'Square' : 'Mic'} size={34} color={state.isRecording ? '#fff' : colors.ink} />
           </Pressable>
         </View>
 
@@ -120,5 +120,5 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.md },
   micWrap: { width: 160, height: 160, alignItems: 'center', justifyContent: 'center', marginVertical: space.xl },
   ring: { position: 'absolute', width: 96, height: 96, borderRadius: 48, backgroundColor: colors.danger },
-  mic: { width: 96, height: 96, borderRadius: 48, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+  mic: { width: 96, height: 96, borderRadius: 48, backgroundColor: colors.brand, alignItems: 'center', justifyContent: 'center' },
 });

@@ -37,8 +37,8 @@ export function Chip({ label, selected, onPress, icon }: { label: string; select
       pressedScale={0.94}
       style={[styles.chip, selected ? styles.chipOn : styles.chipOff, !selected && onGrey && { backgroundColor: colors.surface }]}
     >
-      {icon ? <Icon name={icon} size={15} color={selected ? colors.inkInverse : colors.ink} /> : null}
-      <Text variant="smallStrong" style={{ color: selected ? colors.inkInverse : colors.ink }}>
+      {icon ? <Icon name={icon} size={15} color={colors.ink} /> : null}
+      <Text variant="smallStrong" style={{ color: colors.ink }}>
         {label}
       </Text>
     </Tap>
@@ -148,7 +148,7 @@ export function Field({ label, error, style, ...rest }: TextInputProps & { label
   );
 }
 
-export function Checkbox({ checked, onChange, color = colors.ink }: { checked: boolean; onChange: (v: boolean) => void; color?: string }) {
+export function Checkbox({ checked, onChange, color = colors.brand }: { checked: boolean; onChange: (v: boolean) => void; color?: string }) {
   return (
     <Tap
       accessibilityRole="checkbox"
@@ -162,7 +162,7 @@ export function Checkbox({ checked, onChange, color = colors.ink }: { checked: b
       }}
       style={[styles.checkbox, checked ? { backgroundColor: color, borderColor: color } : { borderColor: '#B9B9B5' }]}
     >
-      {checked ? <Icon name="Check" size={15} color={color === colors.brand ? '#000' : '#fff'} strokeWidth={3.2} /> : null}
+      {checked ? <Icon name="Check" size={15} color={color === colors.brand ? colors.ink : '#fff'} strokeWidth={3.2} /> : null}
     </Tap>
   );
 }
@@ -195,7 +195,7 @@ export function Divider() {
 
 export function Badge({ label, tone = 'primary' }: { label: string; tone?: 'primary' | 'success' | 'warning' | 'danger' | 'muted' | 'brand' }) {
   const map = {
-    primary: [colors.ink, colors.inkInverse],
+    primary: [colors.brand, colors.ink],
     brand: [colors.brand, colors.ink],
     success: [colors.successSoft, colors.success],
     warning: [colors.warningSoft, colors.warning],
@@ -215,7 +215,7 @@ export function Badge({ label, tone = 'primary' }: { label: string; tone?: 'prim
 const styles = StyleSheet.create({
   card: { backgroundColor: colors.surfaceAlt, borderRadius: radius.lg, padding: space.lg },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 38, paddingHorizontal: 16, borderRadius: radius.pill },
-  chipOn: { backgroundColor: colors.ink },
+  chipOn: { backgroundColor: colors.brand },
   chipOff: { backgroundColor: colors.surfaceAlt },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: space.xxxl, marginBottom: space.md },
   sectionAction: { backgroundColor: colors.surfaceAlt, paddingHorizontal: 12, height: 30, borderRadius: radius.pill, justifyContent: 'center' },

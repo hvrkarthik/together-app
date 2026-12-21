@@ -188,7 +188,7 @@ export function SpaceTile({ space: sp, onPress }: { space: Space; onPress: () =>
       </View>
       <Icon name={sp.icon} size={22} color={p.onSolid} strokeWidth={2.2} />
       <View>
-        <Text variant="heading" numberOfLines={1} style={{ color: p.onSolid, fontFamily: fonts.head, fontSize: 18 }}>
+        <Text variant="heading" numberOfLines={1} style={{ color: p.onSolid, fontFamily: fonts.bodyMedium, fontSize: 17 }}>
           {sp.name}
         </Text>
         <Text variant="caption" style={{ color: p.onSolid, opacity: 0.78 }}>

@@ -200,44 +200,44 @@ function Hero({ hasSpaces, openTasks, dueToday, onPress }: { hasSpaces: boolean;
   return (
     <View style={styles.hero}>
       <View style={styles.heroDots} pointerEvents="none">
-        <DotGrid width={420} height={320} />
+        <DotGrid width={420} height={320} color={colors.heroLine} opacity={0.55} />
       </View>
       <View style={styles.heroRings} pointerEvents="none">
-        <Rings size={230} outline a="#FFFFFF" b="#FFFFFF" />
+        <Rings size={230} outline a={colors.brand} b={colors.brand} />
       </View>
-      <Text variant="body" style={{ color: 'rgba(255,255,255,0.7)' }}>
+      <Text variant="body" tone="muted">
         {hasSpaces ? label : t('home.hero.sub')}
       </Text>
       <CountUp
         value={Math.abs(net)}
         format={(n) => formatMoney(n, currency)}
-        tone="inverse"
+        tone="ink"
         style={{ marginTop: 2, marginBottom: space.lg }}
       />
       <View style={styles.pills}>
         <View style={styles.pill}>
-          <Text variant="smallStrong" tone="inverse">
+          <Text variant="smallStrong">
             {t('home.hero.tasks', { n: openTasks })}
           </Text>
         </View>
         <View style={styles.pill}>
-          <Text variant="smallStrong" tone="inverse">
+          <Text variant="smallStrong">
             {t('home.hero.due', { n: dueToday })}
           </Text>
         </View>
       </View>
-      <Button label={hasSpaces ? t('home.hero.cta') : t('home.hero.start')} variant="brand" onPress={onPress} style={{ marginTop: space.xl }} />
+      <Button label={hasSpaces ? t('home.hero.cta') : t('home.hero.start')} variant="dark" onPress={onPress} style={{ marginTop: space.xl }} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingTop: space.sm, paddingBottom: space.xl },
-  hero: { backgroundColor: colors.night, borderRadius: radius.xl, padding: 22, overflow: 'hidden' },
+  hero: { backgroundColor: colors.hero, borderRadius: radius.xl, padding: 22, overflow: 'hidden' },
   heroDots: { position: 'absolute', left: 0, top: 0 },
-  heroRings: { position: 'absolute', right: -60, top: 6, opacity: 0.16 },
+  heroRings: { position: 'absolute', right: -60, top: 6, opacity: 0.7 },
   pills: { flexDirection: 'row', gap: space.sm },
-  pill: { backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: radius.pill, paddingHorizontal: 14, height: 32, justifyContent: 'center' },
+  pill: { backgroundColor: 'rgba(255,255,255,0.75)', borderRadius: radius.pill, paddingHorizontal: 14, height: 32, justifyContent: 'center' },
   quick: { flexDirection: 'row', gap: space.sm, marginTop: space.lg },
   quickItem: { flex: 1, backgroundColor: colors.surfaceAlt, borderRadius: radius.lg, height: 88, alignItems: 'center', justifyContent: 'center', gap: 8 },
   strip: { marginHorizontal: -space.xl, flexGrow: 0 },

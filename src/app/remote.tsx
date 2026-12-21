@@ -24,12 +24,12 @@ function Key({ icon, label, onPress, disabled, size = 56, tone = 'plain' }: { ic
         shadow.card,
         { width: size, height: size, borderRadius: size / 2 },
         tone === 'power' && { backgroundColor: colors.danger },
-        tone === 'ok' && { backgroundColor: colors.primary },
+        tone === 'ok' && { backgroundColor: colors.brand },
         pressed && { transform: [{ scale: 0.94 }], opacity: 0.85 },
         disabled && { opacity: 0.35 },
       ]}
     >
-      <Icon name={icon} size={size * 0.38} color={tone === 'plain' ? colors.ink : '#fff'} />
+      <Icon name={icon} size={size * 0.38} color={tone === 'plain' || tone === 'ok' ? colors.ink : '#fff'} />
     </Pressable>
   );
 }

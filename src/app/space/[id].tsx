@@ -131,7 +131,7 @@ export default function SpaceDetail() {
         {(['notes', 'expenses', 'people'] as Tab[]).map((k) => (
           <Tap key={k} onPress={() => setTab(k)} pressedScale={0.95} style={styles.tabItem}>
             <Text variant="heading" tone={tab === k ? 'ink' : 'faint'}>{t(`spaces.tabs.${k}`)}</Text>
-            <View style={[styles.tabBar, tab === k && { backgroundColor: colors.ink }]} />
+            <View style={[styles.tabBar, tab === k && { backgroundColor: colors.brand }]} />
           </Tap>
         ))}
       </View>
@@ -171,7 +171,7 @@ export default function SpaceDetail() {
                     <Text variant="bodyStrong" numberOfLines={1}>{t('spaces.expenses.pays', { from: nameOf(tr.from), to: nameOf(tr.to) })}</Text>
                     <Text variant="small" tone="muted">{formatMoney(tr.amount, currency)}</Text>
                   </View>
-                  <Button label={t('spaces.settle.cta')} small onPress={() => settle(tr.from, tr.to, tr.amount)} />
+                  <Button label={t('spaces.settle.cta')} small variant="secondary" onPress={() => settle(tr.from, tr.to, tr.amount)} />
                 </View>
               ))}
             </View>

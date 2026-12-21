@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useT } from '@/cms';
 import { CreateSheet } from '@/features/CreateSheet';
 import { useUi } from '@/store/ui';
-import { colors, shadow } from '@/theme/tokens';
+import { colors, fonts, shadow } from '@/theme/tokens';
 import { haptic } from '@/ui/haptics';
 import { Icon } from '@/ui/Icon';
 import { Tap } from '@/ui/Tap';
@@ -44,7 +44,7 @@ function TabBar({ state, navigateToTab }: BottomTabBarProps) {
                 }}
                 style={styles.fab}
               >
-                <Icon name="Plus" size={28} color={colors.brand} strokeWidth={2.8} />
+                <Icon name="Plus" size={28} color={colors.ink} strokeWidth={2.8} />
               </Tap>
             </View>
           );
@@ -62,7 +62,7 @@ function TabBar({ state, navigateToTab }: BottomTabBarProps) {
             style={styles.item}
           >
             <Icon name={tab.icon} size={24} color={focused ? colors.ink : colors.inkFaint} strokeWidth={focused ? 2.5 : 1.8} />
-            <Text variant="caption" style={{ color: focused ? colors.ink : colors.inkFaint, fontFamily: focused ? 'Inter_600SemiBold' : 'Inter_500Medium' }}>
+            <Text variant="caption" style={{ color: focused ? colors.ink : colors.inkFaint, fontFamily: fonts.bodyMedium }}>
               {label}
             </Text>
             <View style={[styles.dot, focused && { backgroundColor: colors.brand }]} />
@@ -104,12 +104,12 @@ const styles = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 20,
-    backgroundColor: colors.ink,
+    backgroundColor: colors.brand,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: -26,
     borderBottomWidth: 4,
-    borderBottomColor: '#6A6A66',
-    ...shadow.raised,
+    borderBottomColor: colors.brandLip,
+    ...shadow.card,
   },
 });

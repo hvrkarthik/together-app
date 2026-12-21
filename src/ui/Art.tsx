@@ -1,4 +1,5 @@
 import React from 'react';
+import { View } from 'react-native';
 import Svg, { Circle, Rect, Path } from 'react-native-svg';
 
 /** Two overlapping rings: the Together mark, reused as a quiet motif. */
@@ -13,11 +14,15 @@ export function Rings({ size = 120, a = '#FFC21A', b = '#000000', opacity = 1, o
 
 /** Big faded rings for the corner of a coloured card. */
 export function CardArt({ color, size = 220 }: { color: string; size?: number }) {
+  // viewBox is padded so the thick ring is never clipped by the SVG's own bounds
+  const m = (size * 40) / 220;
   return (
-    <Svg width={size} height={size} viewBox="0 0 220 220">
-      <Circle cx="150" cy="70" r="92" fill="none" stroke={color} strokeWidth="22" opacity={0.16} />
-      <Circle cx="190" cy="150" r="60" fill={color} opacity={0.12} />
-    </Svg>
+    <View style={{ margin: -m }}>
+      <Svg width={size + 2 * m} height={size + 2 * m} viewBox="-40 -40 300 300">
+        <Circle cx="150" cy="70" r="92" fill="none" stroke={color} strokeWidth="22" opacity={0.16} />
+        <Circle cx="190" cy="150" r="60" fill={color} opacity={0.12} />
+      </Svg>
+    </View>
   );
 }
 

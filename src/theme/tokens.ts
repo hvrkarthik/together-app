@@ -15,16 +15,18 @@ export const colors = {
   border: '#EAEAE8',
   borderStrong: '#CFCFCB',
 
-  ink: '#000000',
-  inkMuted: '#5E5E5B',
-  inkFaint: '#8E8E8A',
+  ink: '#1F2024',
+  inkMuted: '#5F6368',
+  inkFaint: '#80868B',
   inkInverse: '#FFFFFF',
-  /** the dark hero surface */
-  night: '#0D0D0D',
-  nightRaised: '#1C1C1B',
+  /** the light hero surface: a pale marigold wash */
+  hero: '#FFF3CB',
+  heroLine: '#F0CF6E',
+  /** deep edge under tactile buttons */
+  brandLip: '#D9A300',
 
-  primary: '#000000',
-  primaryPressed: '#2A2A2A',
+  primary: '#15171C',
+  primaryPressed: '#2A2D33',
   primarySoft: '#F3F3F2',
 
   /** signature colour */
@@ -57,7 +59,7 @@ export const palette = [
   { key: 'amber', fg: '#B45F00', bg: '#FFF1D6', solid: '#FFC21A', onSolid: '#000000' },
   { key: 'rose', fg: '#D6285F', bg: '#FFE6EE', solid: '#FF4F7D', onSolid: '#FFFFFF' },
   { key: 'teal', fg: '#0A8582', bg: '#DDF3F2', solid: '#12C2BC', onSolid: '#02302F' },
-  { key: 'slate', fg: '#2B2B2A', bg: '#ECECEA', solid: '#161616', onSolid: '#FFFFFF' },
+  { key: 'slate', fg: '#4B5666', bg: '#ECEEF2', solid: '#6B7A90', onSolid: '#FFFFFF' },
 ] as const;
 
 export type PaletteKey = (typeof palette)[number]['key'];
@@ -70,27 +72,33 @@ export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32 }
 export const radius = { sm: 8, md: 14, lg: 20, xl: 28, pill: 999 } as const;
 
 export const fonts = {
-  body: 'Inter_400Regular',
-  bodyMedium: 'Inter_500Medium',
-  bodySemi: 'Inter_600SemiBold',
-  bodyBold: 'Inter_700Bold',
-  head: 'BricolageGrotesque_700Bold',
-  headHeavy: 'BricolageGrotesque_800ExtraBold',
+  light: 'DMSans_300Light',
+  body: 'DMSans_400Regular',
+  bodyMedium: 'DMSans_500Medium',
+  bodySemi: 'DMSans_500Medium',
+  bodyBold: 'DMSans_600SemiBold',
+  head: 'DMSans_500Medium',
+  headHeavy: 'DMSans_600SemiBold',
 } as const;
 
+/**
+ * One light, friendly geometric family. Big numbers go Light (the way Google
+ * Pay and Apple Pay show amounts); everything else is Regular or Medium, never
+ * bold, so the screen feels calm and lets colour and space do the work.
+ */
 export const type = {
   /** one big number, e.g. the balance on Home */
-  hero: { fontFamily: fonts.headHeavy, fontSize: 52, lineHeight: 56, letterSpacing: -1.6 },
-  numeral: { fontFamily: fonts.headHeavy, fontSize: 34, lineHeight: 38, letterSpacing: -0.9 },
-  display: { fontFamily: fonts.headHeavy, fontSize: 34, lineHeight: 38, letterSpacing: -1 },
-  title: { fontFamily: fonts.head, fontSize: 24, lineHeight: 28, letterSpacing: -0.6 },
-  section: { fontFamily: fonts.head, fontSize: 20, lineHeight: 24, letterSpacing: -0.4 },
-  heading: { fontFamily: fonts.bodySemi, fontSize: 17, lineHeight: 23, letterSpacing: -0.1 },
+  hero: { fontFamily: fonts.light, fontSize: 56, lineHeight: 62, letterSpacing: -1.6 },
+  numeral: { fontFamily: fonts.light, fontSize: 34, lineHeight: 40, letterSpacing: -0.8 },
+  display: { fontFamily: fonts.bodyMedium, fontSize: 30, lineHeight: 36, letterSpacing: -0.6 },
+  title: { fontFamily: fonts.bodyMedium, fontSize: 22, lineHeight: 28, letterSpacing: -0.3 },
+  section: { fontFamily: fonts.bodyMedium, fontSize: 18, lineHeight: 24, letterSpacing: -0.2 },
+  heading: { fontFamily: fonts.bodyMedium, fontSize: 16, lineHeight: 22, letterSpacing: -0.05 },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
-  bodyStrong: { fontFamily: fonts.bodySemi, fontSize: 15, lineHeight: 22 },
+  bodyStrong: { fontFamily: fonts.bodyMedium, fontSize: 15, lineHeight: 22 },
   small: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
-  smallStrong: { fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 18 },
-  caption: { fontFamily: fonts.bodyMedium, fontSize: 12, lineHeight: 16 },
+  smallStrong: { fontFamily: fonts.bodyMedium, fontSize: 13, lineHeight: 18 },
+  caption: { fontFamily: fonts.bodyMedium, fontSize: 12, lineHeight: 16, letterSpacing: 0.1 },
 } as const;
 
 export type TypeVariant = keyof typeof type;

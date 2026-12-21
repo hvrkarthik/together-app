@@ -8,7 +8,7 @@ import { OnGreyContext } from './Primitives';
 import { Tap } from './Tap';
 import { Text } from './Text';
 
-type Variant = 'primary' | 'brand' | 'secondary' | 'ghost' | 'danger' | 'soft';
+type Variant = 'primary' | 'brand' | 'dark' | 'secondary' | 'ghost' | 'danger' | 'soft';
 
 interface Props {
   label: string;
@@ -23,7 +23,8 @@ interface Props {
 }
 
 const bg: Record<Variant, string> = {
-  primary: colors.ink,
+  primary: colors.brand,
+  dark: colors.ink,
   brand: colors.brand,
   secondary: colors.surfaceAlt,
   ghost: 'transparent',
@@ -31,7 +32,8 @@ const bg: Record<Variant, string> = {
   soft: colors.surfaceAlt,
 };
 const fg: Record<Variant, string> = {
-  primary: colors.inkInverse,
+  primary: colors.ink,
+  dark: colors.inkInverse,
   brand: colors.ink,
   secondary: colors.ink,
   ghost: colors.ink,
@@ -39,7 +41,7 @@ const fg: Record<Variant, string> = {
   soft: colors.ink,
 };
 /** The solid "lip" under tactile buttons (primary and brand) */
-const edge: Partial<Record<Variant, string>> = { primary: '#6A6A66', brand: '#B98800' };
+const edge: Partial<Record<Variant, string>> = { primary: colors.brandLip, brand: colors.brandLip, dark: '#6A6E78' };
 const LIP = 4;
 
 export function Button({ label, onPress, variant = 'primary', icon, loading, disabled, small, full, style }: Props) {

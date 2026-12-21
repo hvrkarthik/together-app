@@ -45,7 +45,7 @@ export default function Settings() {
   }
 
   const sw = (value: boolean, onValueChange: (v: boolean) => void) => (
-    <Switch value={value} onValueChange={onValueChange} trackColor={{ true: colors.ink, false: '#CFCFCB' }} thumbColor="#fff" {...({ activeThumbColor: '#fff' } as object)} />
+    <Switch value={value} onValueChange={onValueChange} trackColor={{ true: colors.brand, false: '#D9D9D5' }} thumbColor="#fff" {...({ activeThumbColor: '#fff' } as object)} />
   );
 
   return (

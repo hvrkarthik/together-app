@@ -30,7 +30,7 @@ export function AudioChip({ att, onRemove }: { att: Attachment; onRemove: () => 
         }}
         style={styles.play}
       >
-        <Icon name={status.playing ? 'Pause' : 'Play'} size={18} color="#fff" />
+        <Icon name={status.playing ? 'Pause' : 'Play'} size={18} color={colors.ink} />
       </Pressable>
       <View style={{ flex: 1 }}>
         <Text variant="bodyStrong" numberOfLines={1}>
@@ -76,7 +76,7 @@ export function FileChip({ att, onRemove }: { att: Attachment; onRemove: () => v
 
 const styles = StyleSheet.create({
   audio: { flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: colors.surface, borderRadius: radius.md, padding: space.md, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
-  play: { width: 38, height: 38, borderRadius: 19, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+  play: { width: 38, height: 38, borderRadius: 19, backgroundColor: colors.brand, alignItems: 'center', justifyContent: 'center' },
   thumbWrap: { width: 96, height: 96 },
   thumb: { width: 96, height: 96, borderRadius: radius.md, backgroundColor: colors.surfaceAlt },
   thumbRemove: { position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(23,26,33,0.7)', alignItems: 'center', justifyContent: 'center' },

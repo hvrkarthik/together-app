@@ -51,8 +51,8 @@ export default function ToolsTab() {
                   {featured ? (
                     <View style={styles.finder} pointerEvents="none">
                       <Svg width={120} height={120} viewBox="0 0 120 120">
-                        <Path d="M10 36V18a8 8 0 0 1 8-8h18M84 10h18a8 8 0 0 1 8 8v18M110 84v18a8 8 0 0 1-8 8H84M36 110H18a8 8 0 0 1-8-8V84" stroke="#FFC21A" strokeWidth="8" strokeLinecap="round" fill="none" />
-                        <Circle cx="60" cy="60" r="6" fill="#FFC21A" />
+                        <Path d="M10 36V18a8 8 0 0 1 8-8h18M84 10h18a8 8 0 0 1 8 8v18M110 84v18a8 8 0 0 1-8 8H84M36 110H18a8 8 0 0 1-8-8V84" stroke="#E8B21C" strokeWidth="8" strokeLinecap="round" fill="none" />
+                        <Circle cx="60" cy="60" r="6" fill="#E8B21C" />
                       </Svg>
                     </View>
                   ) : null}
@@ -60,10 +60,10 @@ export default function ToolsTab() {
                     <Icon name={tool.icon} size={22} color={colors.ink} strokeWidth={2.2} />
                   </View>
                   <View style={{ marginTop: featured ? space.xl : space.lg, maxWidth: featured ? '58%' : undefined }}>
-                    <Text variant="heading" tone={featured ? 'inverse' : 'ink'}>
+                    <Text variant="heading">
                       {t(`tools.items.${tool.key}.title`)}
                     </Text>
-                    <Text variant="small" numberOfLines={2} style={{ color: featured ? 'rgba(255,255,255,0.72)' : colors.inkMuted }}>
+                    <Text variant="small" numberOfLines={2} style={{ color: colors.inkMuted }}>
                       {t(`tools.items.${tool.key}.body`)}
                     </Text>
                     {badge ? (
@@ -85,7 +85,7 @@ export default function ToolsTab() {
 const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
   tile: { width: '48%', backgroundColor: colors.surfaceAlt, borderRadius: radius.lg, padding: space.lg, minHeight: 146 },
-  featured: { width: '100%', backgroundColor: colors.night, minHeight: 176, overflow: 'hidden' },
+  featured: { width: '100%', backgroundColor: colors.hero, minHeight: 176, overflow: 'hidden' },
   finder: { position: 'absolute', right: 14, top: 14 },
   icon: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
 });

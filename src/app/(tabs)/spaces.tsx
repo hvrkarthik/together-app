@@ -41,15 +41,15 @@ export default function SpacesTab() {
       ) : (
         <View style={styles.intro}>
           <View style={styles.introArt} pointerEvents="none">
-            <Rings size={240} outline a="#FFFFFF" b="#FFFFFF" opacity={0.16} />
+            <Rings size={240} outline a={colors.brand} b={colors.brand} opacity={0.7} />
           </View>
-          <Text variant="title" tone="inverse" style={{ maxWidth: 260 }}>
+          <Text variant="title" style={{ maxWidth: 260 }}>
             {t('spaces.empty.title')}
           </Text>
-          <Text variant="body" style={{ color: 'rgba(255,255,255,0.72)', maxWidth: 300, marginTop: 6, marginBottom: space.xl }}>
+          <Text variant="body" tone="muted" style={{ maxWidth: 300, marginTop: 6, marginBottom: space.xl }}>
             {t('spaces.empty.body')}
           </Text>
-          <Button label={t('spaces.empty.cta')} variant="brand" icon="Plus" onPress={() => router.push('/space/new')} />
+          <Button label={t('spaces.empty.cta')} variant="dark" icon="Plus" onPress={() => router.push('/space/new')} />
         </View>
       )}
 
@@ -79,7 +79,7 @@ export default function SpacesTab() {
 }
 
 const styles = StyleSheet.create({
-  intro: { backgroundColor: colors.night, borderRadius: radius.xl, padding: 24, overflow: 'hidden' },
+  intro: { backgroundColor: colors.hero, borderRadius: radius.xl, padding: 24, overflow: 'hidden' },
   introArt: { position: 'absolute', right: -70, top: -20 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
   tpl: { width: '48%', backgroundColor: colors.surfaceAlt, borderRadius: radius.lg, padding: space.lg, minHeight: 132, justifyContent: 'space-between' },

@@ -11,6 +11,7 @@ import { Header } from '@/ui/Header';
 import { Icon } from '@/ui/Icon';
 import { Chip, EmptyState } from '@/ui/Primitives';
 import { Screen } from '@/ui/Screen';
+import { Tap } from '@/ui/Tap';
 
 type Filter = 'all' | 'notes' | 'lists' | 'pinned' | 'reminders' | 'locked';
 const FILTERS: Filter[] = ['all', 'notes', 'lists', 'pinned', 'reminders', 'locked'];
@@ -48,7 +49,7 @@ export default function NotesTab() {
 
   return (
     <Screen>
-      <Header large title={t('notes.title')} subtitle={t('notes.subtitle', { count: notes.length })} backLabel={t('common.back')} />
+      <Header large title={t('notes.title')} backLabel={t('common.back')} />
 
       <View style={styles.search}>
         <Icon name="Search" size={18} color={colors.inkFaint} />
@@ -61,7 +62,7 @@ export default function NotesTab() {
           returnKeyType="search"
           accessibilityLabel={t('notes.search')}
         />
-        {query ? <Icon name="X" size={18} color={colors.inkFaint} /> : null}
+        {query ? <Tap hitSlop={10} onPress={() => setQuery('')} accessibilityLabel={t('common.close')}><Icon name="X" size={18} color={colors.ink} /></Tap> : null}
       </View>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters} style={{ flexGrow: 0, marginHorizontal: -space.xl }}>
@@ -72,7 +73,7 @@ export default function NotesTab() {
         <View style={{ width: space.xl - space.sm }} />
       </ScrollView>
 
-      <View style={{ gap: space.md, marginTop: space.sm }}>
+      <View style={{ marginTop: space.sm }}>
         {visible.map((n) => (
           <NoteCard key={n.id} note={n} onPress={() => router.push(`/note/${n.id}`)} />
         ))}
@@ -102,14 +103,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    height: 48,
-    paddingHorizontal: 14,
+    height: 52,
+    paddingHorizontal: 16,
     borderRadius: radius.md,
-    backgroundColor: colors.surface,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.borderStrong,
+    backgroundColor: colors.surfaceAlt,
     marginBottom: space.md,
   },
-  searchInput: { flex: 1, ...type.body, color: colors.ink, height: 48 },
+  searchInput: { flex: 1, ...type.body, fontSize: 16, color: colors.ink, height: 52 },
   filters: { gap: space.sm, paddingVertical: 2 },
 });

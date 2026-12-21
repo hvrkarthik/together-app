@@ -21,11 +21,11 @@ export function Header({ title, subtitle, back, backLabel, right, large }: Props
   return (
     <View style={[styles.wrap, large && styles.wrapLarge]}>
       {back || right || !large ? <View style={styles.bar}>
-        {back ? <IconButton icon="ArrowLeft" label={backLabel} onPress={() => router.back()} /> : null}
+        {back ? <IconButton icon="ArrowLeft" label={backLabel} filled onPress={() => router.back()} /> : null}
         {!large ? (
           <View style={styles.flex}>
             {title ? (
-              <Text variant="heading" numberOfLines={1}>
+              <Text variant="section" numberOfLines={1}>
                 {title}
               </Text>
             ) : null}

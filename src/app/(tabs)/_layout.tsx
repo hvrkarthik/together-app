@@ -1,14 +1,15 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useT } from '@/cms';
 import { CreateSheet } from '@/features/CreateSheet';
 import { useUi } from '@/store/ui';
-import { colors, radius, shadow } from '@/theme/tokens';
+import { colors, shadow } from '@/theme/tokens';
 import { haptic } from '@/ui/haptics';
 import { Icon } from '@/ui/Icon';
+import { Tap } from '@/ui/Tap';
 import { Text } from '@/ui/Text';
 
 const TABS = [
@@ -32,37 +33,40 @@ function TabBar({ state, navigateToTab }: BottomTabBarProps) {
         if (tab.key === 'create') {
           return (
             <View key={tab.name} style={styles.centerSlot}>
-              <Pressable
+              <Tap
                 accessibilityRole="button"
                 accessibilityLabel={label}
+                silent
+                pressedScale={0.92}
                 onPress={() => {
                   haptic.light();
                   useUi.getState().setCreateOpen(true);
                 }}
-                style={({ pressed }) => [styles.fab, pressed && { transform: [{ scale: 0.95 }] }]}
+                style={styles.fab}
               >
-                <Icon name="Plus" size={26} color="#fff" strokeWidth={2.4} />
-              </Pressable>
+                <Icon name="Plus" size={28} color={colors.brand} strokeWidth={2.8} />
+              </Tap>
             </View>
           );
         }
         return (
-          <Pressable
+          <Tap
             key={tab.name}
             accessibilityRole="tab"
             accessibilityState={{ selected: focused }}
             accessibilityLabel={label}
+            pressedScale={0.9}
             onPress={() => {
-              haptic.tap();
               if (!focused) navigateToTab(state.routes[i].key);
             }}
             style={styles.item}
           >
-            <Icon name={tab.icon} size={22} color={focused ? colors.primary : colors.inkFaint} strokeWidth={focused ? 2.2 : 1.8} />
-            <Text variant="caption" style={{ color: focused ? colors.primary : colors.inkFaint, textTransform: 'none', letterSpacing: 0.1 }}>
+            <Icon name={tab.icon} size={24} color={focused ? colors.ink : colors.inkFaint} strokeWidth={focused ? 2.5 : 1.8} />
+            <Text variant="caption" style={{ color: focused ? colors.ink : colors.inkFaint, fontFamily: focused ? 'Inter_600SemiBold' : 'Inter_500Medium' }}>
               {label}
             </Text>
-          </Pressable>
+            <View style={[styles.dot, focused && { backgroundColor: colors.brand }]} />
+          </Tap>
         );
       })}
     </View>
@@ -91,19 +95,21 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.border,
-    paddingTop: 8,
+    paddingTop: 10,
   },
-  item: { flex: 1, alignItems: 'center', gap: 3, paddingVertical: 4 },
+  item: { flex: 1, alignItems: 'center', gap: 2, paddingTop: 2 },
+  dot: { width: 18, height: 4, borderRadius: 2, backgroundColor: 'transparent', marginTop: 2 },
   centerSlot: { flex: 1, alignItems: 'center' },
   fab: {
-    width: 54,
-    height: 54,
-    borderRadius: radius.lg,
-    backgroundColor: colors.primary,
+    width: 58,
+    height: 58,
+    borderRadius: 20,
+    backgroundColor: colors.ink,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: -22,
+    marginTop: -26,
+    borderBottomWidth: 4,
+    borderBottomColor: '#6A6A66',
     ...shadow.raised,
-    shadowColor: colors.primary,
   },
 });

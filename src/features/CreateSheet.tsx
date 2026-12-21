@@ -1,14 +1,15 @@
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useT } from '@/cms';
 import { useData } from '@/store/data';
 import { useUi } from '@/store/ui';
-import { colors, space } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 import { haptic } from '@/ui/haptics';
 import { IconTile } from '@/ui/Primitives';
 import { Sheet } from '@/ui/Sheet';
+import { Tap } from '@/ui/Tap';
 import { Text } from '@/ui/Text';
 
 const OPTIONS = [
@@ -47,15 +48,15 @@ export function CreateSheet() {
     <Sheet visible={open} onClose={() => setOpen(false)} title={t('create.title')}>
       <View style={styles.grid}>
         {OPTIONS.map((o) => (
-          <Pressable key={o.key} onPress={() => go(o.key)} style={({ pressed }) => [styles.item, pressed && { backgroundColor: colors.surfaceAlt }]}>
-            <IconTile name={o.icon} color={o.color} size={48} />
+          <Tap key={o.key} onPress={() => go(o.key)} pressedScale={0.98} style={styles.item}>
+            <IconTile name={o.icon} color={o.color} solid size={52} />
             <View style={{ flex: 1 }}>
-              <Text variant="bodyStrong">{t(`create.options.${o.key}.title`)}</Text>
+              <Text variant="heading">{t(`create.options.${o.key}.title`)}</Text>
               <Text variant="small" tone="muted" numberOfLines={1}>
                 {t(`create.options.${o.key}.body`)}
               </Text>
             </View>
-          </Pressable>
+          </Tap>
         ))}
       </View>
     </Sheet>
@@ -64,5 +65,5 @@ export function CreateSheet() {
 
 const styles = StyleSheet.create({
   grid: { gap: 2, paddingBottom: space.sm },
-  item: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: 16 },
+  item: { flexDirection: 'row', alignItems: 'center', gap: space.lg, paddingVertical: 10 },
 });

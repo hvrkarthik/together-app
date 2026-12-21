@@ -1,32 +1,34 @@
 import { useRouter } from 'expo-router';
 import React, { useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useT } from '@/cms';
+import { SpaceTile, useNetBalance } from '@/features/cards';
 import { formatAgo, formatWhen, greetingKey, startOfToday } from '@/lib/dates';
 import { formatMoney } from '@/lib/money';
-import { computeBalances } from '@/lib/splits';
 import { useData } from '@/store/data';
 import { useSettings } from '@/store/settings';
-import { colors, paletteFor, radius, shadow, space } from '@/theme/tokens';
-import { IconButton } from '@/ui/Button';
-import { haptic } from '@/ui/haptics';
+import { colors, paletteFor, radius, space } from '@/theme/tokens';
+import { DotGrid, Rings } from '@/ui/Art';
+import { Button } from '@/ui/Button';
+import { CountUp } from '@/ui/CountUp';
 import { Icon } from '@/ui/Icon';
-import { Card, Checkbox, EmptyState, IconTile, SectionHeader } from '@/ui/Primitives';
+import { Avatar, Checkbox, EmptyState, IconTile, SectionHeader } from '@/ui/Primitives';
 import { Screen } from '@/ui/Screen';
+import { Tap } from '@/ui/Tap';
 import { Text } from '@/ui/Text';
 
 const QUICK = [
-  { key: 'scan', icon: 'ScanLine', color: 'blue', route: '/scan' },
-  { key: 'voice', icon: 'Mic', color: 'rose', route: '/voice' },
-  { key: 'expense', icon: 'ReceiptText', color: 'amber', route: '/expense/new' },
-  { key: 'list', icon: 'ListChecks', color: 'green', route: 'new-list' },
+  { key: 'scan', icon: 'ScanLine', route: '/scan' },
+  { key: 'voice', icon: 'Mic', route: '/voice' },
+  { key: 'expense', icon: 'ReceiptText', route: '/expense/new' },
+  { key: 'list', icon: 'ListChecks', route: 'new-list' },
 ] as const;
 
 export default function Home() {
   const t = useT();
   const router = useRouter();
-  const { notes, items, expenses, spaces, members, settlements, createNote, updateItem } = useData();
+  const { notes, items, expenses, spaces, createNote, updateItem } = useData();
   const { myName, currency } = useSettings();
 
   const today = startOfToday();
@@ -45,28 +47,12 @@ export default function Home() {
       .sort((a, b) => (order.get(a.noteId) ?? 0) - (order.get(b.noteId) ?? 0) || a.position - b.position);
   }, [items, notes]);
 
-  const net = useMemo(() => {
-    let total = 0;
-    for (const sp of spaces) {
-      const ms = members.filter((m) => m.spaceId === sp.id);
-      const me = ms.find((m) => m.isMe);
-      if (!me) continue;
-      const bal = computeBalances(
-        ms.map((m) => m.id),
-        expenses.filter((e) => e.spaceId === sp.id),
-        settlements.filter((x) => x.spaceId === sp.id),
-      );
-      total += bal[me.id] ?? 0;
-    }
-    return total;
-  }, [spaces, members, expenses, settlements]);
-
   const activity = useMemo(() => {
     const entries = [
-      ...notes.map((n) => ({ id: `n${n.id}`, ts: n.updatedAt, icon: n.kind === 'list' ? 'ListChecks' : 'StickyNote', color: n.color, title: n.title || t(n.kind === 'list' ? 'notes.untitledList' : 'notes.untitled'), sub: t(n.kind === 'list' ? 'home.activity.list' : 'home.activity.note'), href: `/note/${n.id}` })),
-      ...expenses.map((e) => ({ id: `e${e.id}`, ts: e.updatedAt, icon: 'ReceiptText', color: 'amber', title: e.title, sub: t('home.activity.expense', { amount: formatMoney(e.amount, currency) }), href: e.spaceId ? `/space/${e.spaceId}` : '/expenses' })),
+      ...notes.map((n) => ({ id: `n${n.id}`, ts: n.updatedAt, icon: n.kind === 'list' ? 'ListChecks' : 'StickyNote', title: n.title || t(n.kind === 'list' ? 'notes.untitledList' : 'notes.untitled'), sub: t(n.kind === 'list' ? 'home.activity.list' : 'home.activity.note'), href: `/note/${n.id}` })),
+      ...expenses.map((e) => ({ id: `e${e.id}`, ts: e.updatedAt, icon: 'ReceiptText', title: e.title, sub: t('home.activity.expense', { amount: formatMoney(e.amount, currency) }), href: e.spaceId ? `/space/${e.spaceId}` : '/expenses' })),
     ];
-    return entries.sort((a, b) => b.ts - a.ts).slice(0, 5);
+    return entries.sort((a, b) => b.ts - a.ts).slice(0, 4);
   }, [notes, expenses, currency, t]);
 
   const hello = t(`home.greeting.${greetingKey()}`, { name: myName || t('home.friend') });
@@ -84,46 +70,46 @@ export default function Home() {
     <Screen contentStyle={{ paddingTop: space.sm }}>
       <View style={styles.top}>
         <View style={{ flex: 1 }}>
-          <Text variant="small" tone="muted" upper style={{ letterSpacing: 0.8 }}>
-            {dateLine}
-          </Text>
-          <Text variant="display" style={{ marginTop: 2 }}>
+          <Text variant="display" numberOfLines={2}>
             {hello}
           </Text>
+          <Text variant="body" tone="muted" style={{ marginTop: 4 }}>
+            {dateLine}
+          </Text>
         </View>
-        <IconButton icon="Settings" label={t('settings.title')} filled onPress={() => router.push('/settings')} />
+        <Tap onPress={() => router.push('/settings')} accessibilityLabel={t('settings.title')} pressedScale={0.9}>
+          <Avatar name={myName || t('home.friend')} size={44} color="slate" />
+        </Tap>
       </View>
 
-      <View style={styles.stats}>
-        <Stat label={t('home.stats.tasks')} value={String(openTasks.length)} icon="ListTodo" color="blue" onPress={() => router.push('/notes')} />
-        <Stat label={t('home.stats.reminders')} value={String(reminders.length)} icon="Bell" color="rose" />
-        <Stat
-          label={net >= 0 ? t('home.stats.owed') : t('home.stats.owe')}
-          value={formatMoney(Math.abs(net), currency, { compact: true })}
-          icon="Wallet"
-          color={net >= 0 ? 'green' : 'amber'}
-          onPress={() => router.push('/spaces')}
-        />
-      </View>
+      <Hero
+        hasSpaces={spaces.length > 0}
+        openTasks={openTasks.length}
+        dueToday={reminders.length}
+        onPress={() => router.push(spaces.length > 0 ? '/spaces' : '/space/new')}
+      />
 
-      <SectionHeader title={t('home.quick.title')} />
       <View style={styles.quick}>
         {QUICK.map((q) => (
-          <Pressable
-            key={q.key}
-            onPress={() => {
-              haptic.tap();
-              quick(q.route);
-            }}
-            style={({ pressed }) => [styles.quickItem, pressed && { opacity: 0.7 }]}
-          >
-            <IconTile name={q.icon} color={q.color} size={52} />
-            <Text variant="smallStrong" center numberOfLines={1}>
+          <Tap key={q.key} onPress={() => quick(q.route)} pressedScale={0.94} style={styles.quickItem}>
+            <Icon name={q.icon} size={24} color={colors.ink} strokeWidth={2} />
+            <Text variant="smallStrong" numberOfLines={1}>
               {t(`home.quick.${q.key}`)}
             </Text>
-          </Pressable>
+          </Tap>
         ))}
       </View>
+
+      {spaces.length > 0 ? (
+        <>
+          <SectionHeader title={t('home.spaces.title')} action={t('common.seeAll')} onAction={() => router.push('/spaces')} />
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.strip} contentContainerStyle={{ gap: space.md, paddingHorizontal: space.xl }}>
+            {spaces.map((s) => (
+              <SpaceTile key={s.id} space={s} onPress={() => router.push(`/space/${s.id}`)} />
+            ))}
+          </ScrollView>
+        </>
+      ) : null}
 
       {isEmpty ? (
         <EmptyState icon="Sparkles" title={t('home.empty.title')} body={t('home.empty.body')} />
@@ -132,74 +118,70 @@ export default function Home() {
           {reminders.length > 0 ? (
             <>
               <SectionHeader title={t('home.reminders.title')} />
-              <Card style={{ padding: 0 }}>
-                {reminders.slice(0, 4).map((n, i) => (
-                  <Pressable
-                    key={n.id}
-                    onPress={() => router.push(`/note/${n.id}`)}
-                    style={[styles.reminder, i > 0 && styles.divider]}
-                  >
-                    <IconTile name="Bell" color={(n.reminderAt ?? 0) < Date.now() ? 'rose' : 'amber'} size={36} />
+              {reminders.slice(0, 4).map((n) => {
+                const late = (n.reminderAt ?? 0) < Date.now();
+                return (
+                  <Tap key={n.id} onPress={() => router.push(`/note/${n.id}`)} pressedScale={0.985} style={styles.line}>
+                    <IconTile name="Bell" color={late ? 'rose' : 'amber'} solid size={44} />
                     <View style={{ flex: 1 }}>
-                      <Text variant="bodyStrong" numberOfLines={1}>
+                      <Text variant="heading" numberOfLines={1}>
                         {n.title || t('notes.untitled')}
                       </Text>
-                      <Text variant="small" tone={(n.reminderAt ?? 0) < Date.now() ? 'danger' : 'muted'}>
+                      <Text variant="small" tone={late ? 'danger' : 'muted'}>
                         {formatWhen(n.reminderAt ?? 0)}
                       </Text>
                     </View>
                     <Icon name="ChevronRight" size={18} color={colors.inkFaint} />
-                  </Pressable>
-                ))}
-              </Card>
+                  </Tap>
+                );
+              })}
             </>
           ) : null}
 
           {openTasks.length > 0 ? (
             <>
               <SectionHeader title={t('home.tasks.title')} action={t('common.seeAll')} onAction={() => router.push('/notes')} />
-              <Card style={{ padding: 0 }}>
-                {openTasks.slice(0, 5).map((it, i) => {
-                  const list = notes.find((n) => n.id === it.noteId);
-                  return (
-                    <View key={it.id} style={[styles.task, i > 0 && styles.divider]}>
-                      <Checkbox checked={false} color={paletteFor(list?.color).fg} onChange={() => updateItem(it.id, { done: true })} />
-                      <Pressable style={{ flex: 1 }} onPress={() => router.push(`/note/${it.noteId}`)}>
-                        <Text variant="body" numberOfLines={1}>
-                          {it.text}
-                        </Text>
-                        <Text variant="small" tone="faint" numberOfLines={1}>
+              {openTasks.slice(0, 5).map((it) => {
+                const list = notes.find((n) => n.id === it.noteId);
+                return (
+                  <View key={it.id} style={styles.line}>
+                    <Checkbox checked={false} onChange={() => updateItem(it.id, { done: true })} />
+                    <Tap style={{ flex: 1 }} silent pressedScale={0.99} onPress={() => router.push(`/note/${it.noteId}`)}>
+                      <Text variant="heading" numberOfLines={1}>
+                        {it.text}
+                      </Text>
+                      <View style={styles.listTag}>
+                        <View style={[styles.dot, { backgroundColor: paletteFor(list?.color).solid }]} />
+                        <Text variant="small" tone="muted" numberOfLines={1}>
                           {list?.title || t('notes.untitledList')}
                         </Text>
-                      </Pressable>
-                    </View>
-                  );
-                })}
-              </Card>
+                      </View>
+                    </Tap>
+                  </View>
+                );
+              })}
             </>
           ) : null}
 
           {activity.length > 0 ? (
             <>
               <SectionHeader title={t('home.activity.title')} />
-              <Card style={{ padding: 0 }}>
-                {activity.map((a, i) => (
-                  <Pressable key={a.id} onPress={() => router.push(a.href as never)} style={[styles.reminder, i > 0 && styles.divider]}>
-                    <IconTile name={a.icon} color={a.color} size={36} />
-                    <View style={{ flex: 1 }}>
-                      <Text variant="bodyStrong" numberOfLines={1}>
-                        {a.title}
-                      </Text>
-                      <Text variant="small" tone="muted" numberOfLines={1}>
-                        {a.sub}
-                      </Text>
-                    </View>
-                    <Text variant="small" tone="faint">
-                      {formatAgo(a.ts)}
+              {activity.map((a) => (
+                <Tap key={a.id} onPress={() => router.push(a.href as never)} pressedScale={0.985} style={styles.line}>
+                  <IconTile name={a.icon} size={44} />
+                  <View style={{ flex: 1 }}>
+                    <Text variant="heading" numberOfLines={1}>
+                      {a.title}
                     </Text>
-                  </Pressable>
-                ))}
-              </Card>
+                    <Text variant="small" tone="muted" numberOfLines={1}>
+                      {a.sub}
+                    </Text>
+                  </View>
+                  <Text variant="small" tone="faint">
+                    {formatAgo(a.ts)}
+                  </Text>
+                </Tap>
+              ))}
             </>
           ) : null}
         </>
@@ -208,46 +190,58 @@ export default function Home() {
   );
 }
 
-function Stat({ label, value, icon, color, onPress }: { label: string; value: string; icon: string; color: string; onPress?: () => void }) {
-  const p = paletteFor(color);
+/** The one dark, tactile moment on Home: your money position across every space. */
+function Hero({ hasSpaces, openTasks, dueToday, onPress }: { hasSpaces: boolean; openTasks: number; dueToday: number; onPress: () => void }) {
+  const t = useT();
+  const currency = useSettings((s) => s.currency);
+  const net = useNetBalance();
+  const label = net === 0 ? t('home.hero.even') : net > 0 ? t('home.stats.owed') : t('home.stats.owe');
+
   return (
-    <Pressable
-      disabled={!onPress}
-      onPress={() => {
-        haptic.tap();
-        onPress?.();
-      }}
-      style={[styles.stat, shadow.card]}
-    >
-      <View style={[styles.statIcon, { backgroundColor: p.bg }]}>
-        <Icon name={icon} size={16} color={p.fg} />
+    <View style={styles.hero}>
+      <View style={styles.heroDots} pointerEvents="none">
+        <DotGrid width={420} height={320} />
       </View>
-      <Text variant="title" numberOfLines={1} adjustsFontSizeToFit>
-        {value}
+      <View style={styles.heroRings} pointerEvents="none">
+        <Rings size={230} outline a="#FFFFFF" b="#FFFFFF" />
+      </View>
+      <Text variant="body" style={{ color: 'rgba(255,255,255,0.7)' }}>
+        {hasSpaces ? label : t('home.hero.sub')}
       </Text>
-      <Text variant="small" tone="muted" numberOfLines={1}>
-        {label}
-      </Text>
-    </Pressable>
+      <CountUp
+        value={Math.abs(net)}
+        format={(n) => formatMoney(n, currency)}
+        tone="inverse"
+        style={{ marginTop: 2, marginBottom: space.lg }}
+      />
+      <View style={styles.pills}>
+        <View style={styles.pill}>
+          <Text variant="smallStrong" tone="inverse">
+            {t('home.hero.tasks', { n: openTasks })}
+          </Text>
+        </View>
+        <View style={styles.pill}>
+          <Text variant="smallStrong" tone="inverse">
+            {t('home.hero.due', { n: dueToday })}
+          </Text>
+        </View>
+      </View>
+      <Button label={hasSpaces ? t('home.hero.cta') : t('home.hero.start')} variant="brand" onPress={onPress} style={{ marginTop: space.xl }} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  top: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingTop: space.sm, paddingBottom: space.lg },
-  stats: { flexDirection: 'row', gap: space.md },
-  stat: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
-    padding: space.md,
-    gap: 2,
-  },
-  statIcon: { width: 30, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
-  quick: { flexDirection: 'row', justifyContent: 'space-between' },
-  quickItem: { alignItems: 'center', gap: 8, width: '23%' },
-  reminder: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, paddingHorizontal: space.lg },
-  task: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, paddingHorizontal: space.lg },
-  divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  top: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingTop: space.sm, paddingBottom: space.xl },
+  hero: { backgroundColor: colors.night, borderRadius: radius.xl, padding: 22, overflow: 'hidden' },
+  heroDots: { position: 'absolute', left: 0, top: 0 },
+  heroRings: { position: 'absolute', right: -60, top: 6, opacity: 0.16 },
+  pills: { flexDirection: 'row', gap: space.sm },
+  pill: { backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: radius.pill, paddingHorizontal: 14, height: 32, justifyContent: 'center' },
+  quick: { flexDirection: 'row', gap: space.sm, marginTop: space.lg },
+  quickItem: { flex: 1, backgroundColor: colors.surfaceAlt, borderRadius: radius.lg, height: 88, alignItems: 'center', justifyContent: 'center', gap: 8 },
+  strip: { marginHorizontal: -space.xl, flexGrow: 0 },
+  line: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 12 },
+  listTag: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
 });

@@ -7,7 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "together",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#F6F5F1",
+    "backgroundColor": "#FFFFFF",
     "ios": {
       "bundleIdentifier": "app.together.life",
       "supportsTablet": false,
@@ -20,7 +20,7 @@
       "package": "app.together.life",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#2457D6",
+        "backgroundColor": "#000000",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
@@ -53,7 +53,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F6F5F1",
+          "backgroundColor": "#FFFFFF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120
         }
@@ -97,7 +97,7 @@
       [
         "expo-notifications",
         {
-          "color": "#2457D6",
+          "color": "#000000",
           "defaultChannel": "reminders"
         }
       ],

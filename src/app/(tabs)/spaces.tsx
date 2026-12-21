@@ -5,11 +5,13 @@ import { StyleSheet, View } from 'react-native';
 import { useCmsList, useT } from '@/cms';
 import { SpaceCard } from '@/features/cards';
 import { useData } from '@/store/data';
-import { space } from '@/theme/tokens';
+import { colors, radius, space } from '@/theme/tokens';
+import { Rings } from '@/ui/Art';
 import { Button, IconButton } from '@/ui/Button';
 import { Header } from '@/ui/Header';
-import { Card, IconTile, Row, SectionHeader } from '@/ui/Primitives';
+import { IconTile, SectionHeader } from '@/ui/Primitives';
 import { Screen } from '@/ui/Screen';
+import { Tap } from '@/ui/Tap';
 import { Text } from '@/ui/Text';
 
 interface Template { key: string; icon: string; color: string; name: string; hint: string }
@@ -37,36 +39,48 @@ export default function SpacesTab() {
           ))}
         </View>
       ) : (
-        <Card style={styles.intro}>
-          <IconTile name="Users" color="blue" size={52} />
-          <Text variant="title" center>
+        <View style={styles.intro}>
+          <View style={styles.introArt} pointerEvents="none">
+            <Rings size={240} outline a="#FFFFFF" b="#FFFFFF" opacity={0.16} />
+          </View>
+          <Text variant="title" tone="inverse" style={{ maxWidth: 260 }}>
             {t('spaces.empty.title')}
           </Text>
-          <Text variant="body" tone="muted" center>
+          <Text variant="body" style={{ color: 'rgba(255,255,255,0.72)', maxWidth: 300, marginTop: 6, marginBottom: space.xl }}>
             {t('spaces.empty.body')}
           </Text>
-          <Button label={t('spaces.empty.cta')} icon="Plus" onPress={() => router.push('/space/new')} />
-        </Card>
+          <Button label={t('spaces.empty.cta')} variant="brand" icon="Plus" onPress={() => router.push('/space/new')} />
+        </View>
       )}
 
       <SectionHeader title={t('spaces.templatesTitle')} />
-      <Card style={{ padding: 0 }}>
-        {templates.map((tpl, i) => (
-          <Row
+      <View style={styles.grid}>
+        {templates.map((tpl) => (
+          <Tap
             key={tpl.key}
-            icon={tpl.icon}
-            color={tpl.color}
-            title={tpl.name}
-            subtitle={tpl.hint}
-            last={i === templates.length - 1}
+            pressedScale={0.96}
             onPress={() => router.push({ pathname: '/space/new', params: { template: tpl.key } })}
-          />
+            style={styles.tpl}
+          >
+            <IconTile name={tpl.icon} color={tpl.color} solid size={44} />
+            <View style={{ marginTop: space.md }}>
+              <Text variant="heading" numberOfLines={1}>
+                {tpl.name}
+              </Text>
+              <Text variant="small" tone="muted" numberOfLines={2}>
+                {tpl.hint}
+              </Text>
+            </View>
+          </Tap>
         ))}
-      </Card>
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  intro: { alignItems: 'center', gap: space.md, paddingVertical: space.xxl },
+  intro: { backgroundColor: colors.night, borderRadius: radius.xl, padding: 24, overflow: 'hidden' },
+  introArt: { position: 'absolute', right: -70, top: -20 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
+  tpl: { width: '48%', backgroundColor: colors.surfaceAlt, borderRadius: radius.lg, padding: space.lg, minHeight: 132, justifyContent: 'space-between' },
 });

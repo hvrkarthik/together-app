@@ -111,12 +111,12 @@ export default function Remote() {
         <View style={[styles.row, { marginTop: space.xl, alignItems: 'flex-start' }]}>
           <View style={styles.rocker}>
             {K('volUp', 'Plus', { size: 52 })}
-            <Text variant="caption" tone="muted" upper>{t('remote.vol')}</Text>
+            <Text variant="caption" tone="muted">{t('remote.vol')}</Text>
             {K('volDown', 'Minus', { size: 52 })}
           </View>
           <View style={styles.rocker}>
             {K('chUp', 'ChevronUp', { size: 52 })}
-            <Text variant="caption" tone="muted" upper>{t('remote.ch')}</Text>
+            <Text variant="caption" tone="muted">{t('remote.ch')}</Text>
             {K('chDown', 'ChevronDown', { size: 52 })}
           </View>
         </View>

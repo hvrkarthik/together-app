@@ -21,11 +21,11 @@ const shapes = ({ a, b, lens, scale = 1 }) => `
 const svg = (bg, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">${bg ? `<rect width="1024" height="1024" fill="${bg}"/>` : ''}${body}</svg>`;
 
 const files = {
-  'icon.png': { svg: svg('#2457D6', shapes({ a: '#FFFFFF', b: '#FF7A4D', lens: '#FFE3D8', scale: 0.92 })), transparent: false },
-  'android-icon-foreground.png': { svg: svg(null, shapes({ a: '#FFFFFF', b: '#FF7A4D', lens: '#FFE3D8', scale: 0.62 })), transparent: true },
+  'icon.png': { svg: svg('#000000', shapes({ a: '#FFFFFF', b: '#FFC21A', lens: '#FFF1B8', scale: 0.92 })), transparent: false },
+  'android-icon-foreground.png': { svg: svg(null, shapes({ a: '#FFFFFF', b: '#FFC21A', lens: '#FFF1B8', scale: 0.62 })), transparent: true },
   'android-icon-monochrome.png': { svg: svg(null, shapes({ a: '#000000', b: '#000000', lens: '#000000', scale: 0.62 })), transparent: true },
-  'splash-icon.png': { svg: svg(null, shapes({ a: '#2457D6', b: '#E4572E', lens: '#7A3F8F', scale: 0.9 })), transparent: true },
-  'favicon.png': { svg: svg('#2457D6', shapes({ a: '#FFFFFF', b: '#FF7A4D', lens: '#FFE3D8', scale: 0.92 })), transparent: false, size: 48 },
+  'splash-icon.png': { svg: svg(null, shapes({ a: '#000000', b: '#FFC21A', lens: '#7A5800', scale: 0.9 })), transparent: true },
+  'favicon.png': { svg: svg('#000000', shapes({ a: '#FFFFFF', b: '#FFC21A', lens: '#FFF1B8', scale: 0.92 })), transparent: false, size: 48 },
 };
 
 const browser = await chromium.launch();

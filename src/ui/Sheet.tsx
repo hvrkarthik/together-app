@@ -25,7 +25,7 @@ export function Sheet({ visible, onClose, title, children }: Props) {
       setMounted(true);
       Animated.parallel([
         Animated.timing(fade, { toValue: 1, duration: 180, useNativeDriver: true }),
-        Animated.timing(y, { toValue: 0, duration: 260, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+        Animated.spring(y, { toValue: 0, damping: 22, stiffness: 240, mass: 0.9, useNativeDriver: true }),
       ]).start();
     } else if (mounted) {
       Animated.parallel([
@@ -44,7 +44,7 @@ export function Sheet({ visible, onClose, title, children }: Props) {
         <Animated.View style={[styles.sheet, { paddingBottom: insets.bottom + space.lg, transform: [{ translateY: y }] }]}>
           <View style={styles.grabber} />
           {title ? (
-            <Text variant="title" style={{ marginBottom: space.md }}>
+            <Text variant="title" style={{ marginBottom: space.lg }}>
               {title}
             </Text>
           ) : null}
@@ -59,11 +59,11 @@ const styles = StyleSheet.create({
   root: { flex: 1, justifyContent: 'flex-end' },
   sheet: {
     backgroundColor: colors.bg,
-    borderTopLeftRadius: radius.xl + 4,
-    borderTopRightRadius: radius.xl + 4,
+    borderTopLeftRadius: radius.xl,
+    borderTopRightRadius: radius.xl,
     paddingHorizontal: space.xl,
     paddingTop: space.sm,
     maxHeight: '88%',
   },
-  grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: colors.borderStrong, marginBottom: space.lg },
+  grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: '#D9D9D5', marginBottom: space.lg },
 });

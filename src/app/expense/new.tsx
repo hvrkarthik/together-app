@@ -126,7 +126,7 @@ export default function ExpenseForm() {
       />
 
       <View style={styles.amountWrap}>
-        <Text variant="caption" tone="muted" upper>{t('expenses.amount')}</Text>
+        <Text variant="caption" tone="muted">{t('expenses.amount')}</Text>
         <View style={styles.amountRow}>
           <Text style={styles.symbol}>{symbol}</Text>
           <TextInput
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
   amountInput: { fontFamily: fonts.headHeavy, fontSize: 52, color: colors.ink, textAlign: 'center', padding: 0 },
   segment: { flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: radius.md, padding: 3 },
   segItem: { flex: 1, alignItems: 'center', justifyContent: 'center', height: 36, borderRadius: radius.sm + 1 },
-  splitCard: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  splitCard: { backgroundColor: colors.surfaceAlt, borderRadius: radius.lg },
   splitRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, paddingHorizontal: space.lg },
   divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   shareInputWrap: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.bg, borderRadius: 10, paddingHorizontal: 10, height: 38, width: 112 },

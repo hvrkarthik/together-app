@@ -71,12 +71,12 @@ export function ReminderSheet({ visible, current, onClose, onPick }: Props) {
     <Sheet visible={visible} onClose={onClose} title={t('reminder.title')}>
       <View style={{ backgroundColor: '#fff', borderRadius: 16, overflow: 'hidden' }}>
         {options.map((o) => (
-          <Row key={o.key} icon={o.icon} color="amber" title={t(`reminder.presets.${o.key}`)} subtitle={formatWhen(o.ts)} onPress={() => onPick(o.ts)} />
+          <Row flat key={o.key} icon={o.icon} color="amber" title={t(`reminder.presets.${o.key}`)} subtitle={formatWhen(o.ts)} onPress={() => onPick(o.ts)} />
         ))}
         {Platform.OS !== 'web' ? (
-          <Row icon="CalendarClock" color="blue" title={t('reminder.pick')} onPress={pickNative} last={!current} />
+          <Row flat icon="CalendarClock" color="blue" title={t('reminder.pick')} onPress={pickNative} last={!current} />
         ) : null}
-        {current ? <Row icon="BellOff" danger title={t('reminder.remove')} onPress={() => onPick(null)} last /> : null}
+        {current ? <Row flat icon="BellOff" danger title={t('reminder.remove')} onPress={() => onPick(null)} last /> : null}
       </View>
       {showIos && Platform.OS === 'ios' ? (
         <View style={{ marginTop: space.md, gap: space.md }}>

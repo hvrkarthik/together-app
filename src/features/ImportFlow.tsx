@@ -35,10 +35,11 @@ export function useImportBundle() {
       <Text variant="body" tone="muted" style={{ marginBottom: space.lg }}>
         {t('import.whoAreYouBody', { name: pending?.space.name ?? '' })}
       </Text>
-      <View style={{ backgroundColor: '#fff', borderRadius: 16, overflow: 'hidden' }}>
+      <View>
         {pending?.members.map((m, i) => (
           <Row
             key={m.id}
+            flat
             title={m.name}
             trailing={<Avatar name={m.name} size={34} />}
             last={i === pending.members.length - 1}

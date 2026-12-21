@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 
 import { useCmsList, useT } from '@/cms';
 import { NoteCard } from '@/features/cards';
@@ -10,11 +10,13 @@ import { formatMoney } from '@/lib/money';
 import { computeBalances, computeShares, simplifyDebts } from '@/lib/splits';
 import { useData } from '@/store/data';
 import { useSettings } from '@/store/settings';
-import { colors, radius, space } from '@/theme/tokens';
+import { colors, paletteFor, radius, space } from '@/theme/tokens';
+import { CardArt } from '@/ui/Art';
+import { Tap } from '@/ui/Tap';
 import { Button, IconButton } from '@/ui/Button';
 import { Header } from '@/ui/Header';
 import { Icon } from '@/ui/Icon';
-import { Avatar, Badge, Card, EmptyState, Field, IconTile, Row, SectionHeader } from '@/ui/Primitives';
+import { Avatar, Badge, EmptyState, Field, IconTile, Row, SectionHeader } from '@/ui/Primitives';
 import { Screen } from '@/ui/Screen';
 import { Sheet } from '@/ui/Sheet';
 import { Text } from '@/ui/Text';
@@ -105,27 +107,39 @@ export default function SpaceDetail() {
         }
       />
 
-      <View style={styles.hero}>
-        <IconTile name={sp.icon} color={sp.color} size={60} />
-        <View style={{ flex: 1 }}>
-          <Text variant="display" numberOfLines={2}>{sp.name}</Text>
-          <Text variant="body" tone="muted">{t('spaces.memberCount', { count: members.length })}</Text>
+      <View style={[styles.hero, { backgroundColor: paletteFor(sp.color).solid }]}>
+        <View style={styles.heroArt} pointerEvents="none">
+          <CardArt color={paletteFor(sp.color).onSolid} size={260} />
+        </View>
+        <IconTile name={sp.icon} color="slate" size={48} />
+        <View style={{ marginTop: space.xl }}>
+          <Text variant="display" numberOfLines={2} style={{ color: paletteFor(sp.color).onSolid }}>{sp.name}</Text>
+          <View style={styles.heroMeta}>
+            <View style={styles.stack}>
+              {members.slice(0, 5).map((m, k) => (
+                <View key={m.id} style={{ marginLeft: k === 0 ? 0 : -10 }}>
+                  <Avatar name={m.name} size={28} color="slate" ring={paletteFor(sp.color).solid} />
+                </View>
+              ))}
+            </View>
+            <Text variant="smallStrong" style={{ color: paletteFor(sp.color).onSolid, opacity: 0.85 }}>{t('spaces.memberCount', { count: members.length })}</Text>
+          </View>
         </View>
       </View>
 
-      <View style={styles.segment}>
+      <View style={styles.tabs}>
         {(['notes', 'expenses', 'people'] as Tab[]).map((k) => (
-          <Pressable key={k} onPress={() => setTab(k)} style={[styles.segItem, tab === k && { backgroundColor: colors.surface }]}>
-            <Text variant="smallStrong" tone={tab === k ? 'ink' : 'muted'}>{t(`spaces.tabs.${k}`)}</Text>
-          </Pressable>
+          <Tap key={k} onPress={() => setTab(k)} pressedScale={0.95} style={styles.tabItem}>
+            <Text variant="heading" tone={tab === k ? 'ink' : 'faint'}>{t(`spaces.tabs.${k}`)}</Text>
+            <View style={[styles.tabBar, tab === k && { backgroundColor: colors.ink }]} />
+          </Tap>
         ))}
       </View>
-
       {tab === 'notes' ? (
         notes.length === 0 ? (
           <EmptyState icon="NotebookPen" title={t('spaces.notes.emptyTitle')} body={t('spaces.notes.emptyBody')} />
         ) : (
-          <View style={{ gap: space.md }}>
+          <View>
             {notes.map((n) => <NoteCard key={n.id} note={n} onPress={() => router.push(`/note/${n.id}`)} />)}
           </View>
         )
@@ -133,48 +147,47 @@ export default function SpaceDetail() {
 
       {tab === 'expenses' ? (
         <>
-          <Card style={{ gap: space.md }}>
-            <View style={styles.totalRow}>
-              <View>
-                <Text variant="small" tone="muted">{t('spaces.expenses.total')}</Text>
-                <Text variant="title">{formatMoney(total, currency)}</Text>
-              </View>
-              {me ? (
+          <View style={styles.summary}>
+            <Text variant="small" tone="muted">{t('spaces.expenses.total')}</Text>
+            <Text variant="hero" style={{ fontSize: 44, lineHeight: 48 }}>{formatMoney(total, currency)}</Text>
+            {me ? (
+              <View style={{ marginTop: space.sm }}>
                 <Badge
-                  tone={(balances[me.id] ?? 0) >= 0 ? 'success' : 'warning'}
+                  tone={(balances[me.id] ?? 0) === 0 ? 'muted' : (balances[me.id] ?? 0) > 0 ? 'success' : 'warning'}
                   label={(balances[me.id] ?? 0) === 0 ? t('spaces.expenses.settledUp') : (balances[me.id] ?? 0) > 0 ? t('spaces.expenses.youAreOwed', { amount: formatMoney(balances[me.id], currency) }) : t('spaces.expenses.youOwe', { amount: formatMoney(-balances[me.id], currency) })}
                 />
-              ) : null}
-            </View>
-            {transfers.length > 0 ? (
-              <View style={{ gap: space.sm }}>
-                {transfers.map((tr) => (
-                  <View key={`${tr.from}${tr.to}`} style={styles.transfer}>
-                    <Avatar name={nameOf(tr.from)} size={30} />
-                    <Icon name="ArrowRight" size={16} color={colors.inkFaint} />
-                    <Avatar name={nameOf(tr.to)} size={30} />
-                    <View style={{ flex: 1 }}>
-                      <Text variant="smallStrong" numberOfLines={1}>{t('spaces.expenses.pays', { from: nameOf(tr.from), to: nameOf(tr.to) })}</Text>
-                      <Text variant="small" tone="muted">{formatMoney(tr.amount, currency)}</Text>
-                    </View>
-                    <Button label={t('spaces.settle.cta')} small variant="soft" onPress={() => settle(tr.from, tr.to, tr.amount)} />
-                  </View>
-                ))}
-              </View>
-            ) : expenses.length > 0 ? (
-              <View style={styles.allSettled}>
-                <Icon name="CircleCheck" size={18} color={colors.success} />
-                <Text variant="smallStrong" tone="success">{t('spaces.expenses.allSettled')}</Text>
               </View>
             ) : null}
-          </Card>
+          </View>
+          {transfers.length > 0 ? (
+            <View style={styles.transfers}>
+              {transfers.map((tr) => (
+                <View key={`${tr.from}${tr.to}`} style={styles.transfer}>
+                  <View style={styles.pair}>
+                    <Avatar name={nameOf(tr.from)} size={36} ring={colors.surfaceAlt} />
+                    <View style={{ marginLeft: -10 }}><Avatar name={nameOf(tr.to)} size={36} ring={colors.surfaceAlt} /></View>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text variant="bodyStrong" numberOfLines={1}>{t('spaces.expenses.pays', { from: nameOf(tr.from), to: nameOf(tr.to) })}</Text>
+                    <Text variant="small" tone="muted">{formatMoney(tr.amount, currency)}</Text>
+                  </View>
+                  <Button label={t('spaces.settle.cta')} small onPress={() => settle(tr.from, tr.to, tr.amount)} />
+                </View>
+              ))}
+            </View>
+          ) : expenses.length > 0 ? (
+            <View style={styles.allSettled}>
+              <Icon name="CircleCheck" size={20} color={colors.success} />
+              <Text variant="bodyStrong" tone="success">{t('spaces.expenses.allSettled')}</Text>
+            </View>
+          ) : null}
 
           {expenses.length === 0 ? (
             <EmptyState icon="ReceiptText" title={t('spaces.expenses.emptyTitle')} body={t('spaces.expenses.emptyBody')} />
           ) : (
             <>
               <SectionHeader title={t('spaces.expenses.history')} />
-              <Card style={{ padding: 0 }}>
+              <View>
                 {expenses.map((e, i) => {
                   const myShare = me && e.split ? computeShares(e.amount, e.split)[me.id] ?? 0 : 0;
                   return (
@@ -182,6 +195,7 @@ export default function SpaceDetail() {
                       key={e.id}
                       icon={categories.find((c) => c.key === e.category)?.icon ?? 'Receipt'}
                       color="amber"
+                      flat
                       title={e.title}
                       subtitle={t('spaces.expenses.paidBy', { name: nameOf(e.paidBy), date: formatShortDate(e.spentAt) })}
                       last={i === expenses.length - 1}
@@ -195,7 +209,7 @@ export default function SpaceDetail() {
                     />
                   );
                 })}
-              </Card>
+              </View>
             </>
           )}
         </>
@@ -203,10 +217,11 @@ export default function SpaceDetail() {
 
       {tab === 'people' ? (
         <>
-          <Card style={{ padding: 0 }}>
+          <View>
             {members.map((m, i) => (
               <Row
                 key={m.id}
+                flat
                 title={m.name + (m.isMe ? ` (${t('spaces.you')})` : '')}
                 subtitle={
                   (balances[m.id] ?? 0) === 0
@@ -215,7 +230,7 @@ export default function SpaceDetail() {
                       ? t('spaces.expenses.isOwed', { amount: formatMoney(balances[m.id], currency) })
                       : t('spaces.expenses.owes', { amount: formatMoney(-balances[m.id], currency) })
                 }
-                trailing={<Avatar name={m.name} size={36} />}
+                trailing={<Avatar name={m.name} size={40} />}
                 last={i === members.length - 1}
                 onPress={() => {
                   if (m.isMe) return;
@@ -227,7 +242,7 @@ export default function SpaceDetail() {
                 }}
               />
             ))}
-          </Card>
+          </View>
           <View style={{ marginTop: space.lg, gap: space.sm }}>
             {adding ? (
               <View style={{ flexDirection: 'row', gap: space.sm }}>
@@ -253,9 +268,9 @@ export default function SpaceDetail() {
 
       <ShareSpaceSheet spaceId={sp.id} visible={share} onClose={() => setShare(false)} />
       <Sheet visible={more} onClose={() => setMore(false)}>
-        <View style={{ backgroundColor: '#fff', borderRadius: 16, overflow: 'hidden' }}>
-          <Row icon="Share2" color="blue" title={t('share.title')} onPress={() => { setMore(false); setTimeout(() => setShare(true), 250); }} />
-          <Row icon="Trash2" danger title={t('spaces.delete.cta')} onPress={confirmDelete} last />
+        <View>
+          <Row flat solid icon="Share2" color="blue" title={t('share.title')} onPress={() => { setMore(false); setTimeout(() => setShare(true), 250); }} />
+          <Row flat solid icon="Trash2" danger title={t('spaces.delete.cta')} onPress={confirmDelete} last />
         </View>
       </Sheet>
     </Screen>
@@ -263,11 +278,17 @@ export default function SpaceDetail() {
 }
 
 const styles = StyleSheet.create({
-  hero: { flexDirection: 'row', alignItems: 'center', gap: space.lg, marginBottom: space.xl },
-  segment: { flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: radius.md, padding: 3, marginBottom: space.lg },
-  segItem: { flex: 1, alignItems: 'center', justifyContent: 'center', height: 36, borderRadius: radius.sm + 1 },
+  hero: { borderRadius: radius.xl, padding: 22, overflow: 'hidden', marginBottom: space.xl, minHeight: 190, justifyContent: 'space-between' },
+  heroArt: { position: 'absolute', right: -70, top: -60 },
+  heroMeta: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.md },
+  stack: { flexDirection: 'row', alignItems: 'center' },
+  tabs: { flexDirection: 'row', gap: space.xl, marginBottom: space.lg, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
+  tabItem: { paddingTop: 6, gap: 10 },
+  tabBar: { height: 3, borderRadius: 2, backgroundColor: 'transparent' },
   footer: { flexDirection: 'row', gap: space.sm, padding: space.xl, paddingTop: space.md, backgroundColor: colors.bg, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
-  totalRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  transfer: { flexDirection: 'row', alignItems: 'center', gap: space.sm, backgroundColor: colors.bg, borderRadius: radius.md, padding: space.sm + 2 },
-  allSettled: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  summary: { gap: 2, marginBottom: space.lg },
+  transfers: { backgroundColor: colors.surfaceAlt, borderRadius: radius.lg, padding: space.sm },
+  transfer: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md },
+  pair: { flexDirection: 'row', alignItems: 'center' },
+  allSettled: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.successSoft, borderRadius: radius.md, padding: space.md },
 });

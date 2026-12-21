@@ -3,14 +3,15 @@ import { Text as RNText, TextProps, StyleSheet } from 'react-native';
 
 import { colors, type, TypeVariant } from '@/theme/tokens';
 
-type Tone = 'ink' | 'muted' | 'faint' | 'inverse' | 'primary' | 'accent' | 'success' | 'danger' | 'warning';
+type Tone = 'brand' | 'ink' | 'muted' | 'faint' | 'inverse' | 'primary' | 'accent' | 'success' | 'danger' | 'warning';
 
 const toneColor: Record<Tone, string> = {
   ink: colors.ink,
+  brand: colors.brand,
   muted: colors.inkMuted,
   faint: colors.inkFaint,
   inverse: colors.inkInverse,
-  primary: colors.primary,
+  primary: colors.ink,
   accent: colors.accent,
   success: colors.success,
   danger: colors.danger,

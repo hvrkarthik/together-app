@@ -106,7 +106,7 @@ export default function NoteEditor() {
     return (
       <SafeAreaView style={styles.root}>
         <View style={styles.bar}>
-          <IconButton icon="ArrowLeft" label={t('common.back')} onPress={() => router.back()} />
+          <IconButton icon="ArrowLeft" filled label={t('common.back')} onPress={() => router.back()} />
         </View>
         <View style={styles.center}>
           <Text variant="heading">{t('notes.notFound')}</Text>
@@ -231,7 +231,7 @@ export default function NoteEditor() {
   return (
     <SafeAreaView style={styles.root} edges={['top', 'bottom']}>
       <View style={styles.bar}>
-        <IconButton icon="ArrowLeft" label={t('common.back')} onPress={() => router.back()} />
+        <IconButton icon="ArrowLeft" filled label={t('common.back')} onPress={() => router.back()} />
         <View style={{ flex: 1 }} />
         {note.reminderAt ? (
           <Pressable onPress={() => setSheet('reminder')} style={styles.reminderPill}>
@@ -250,7 +250,7 @@ export default function NoteEditor() {
         <View style={styles.metaRow}>
           <View style={[styles.dot, { backgroundColor: p.fg }]} />
           <Text variant="caption" tone="muted" style={{ textTransform: 'none', letterSpacing: 0 }}>
-            {space_ ? `${space_.name} · ` : ''}
+            {space_ ? `${space_.name}, ` : ''}
             {t('notes.edited', { when: formatAgo(note.updatedAt) })}
           </Text>
         </View>
@@ -300,7 +300,7 @@ export default function NoteEditor() {
             </View>
             {done.length > 0 ? (
               <>
-                <Text variant="caption" tone="faint" upper style={{ marginTop: space.lg, marginBottom: space.xs }}>
+                <Text variant="caption" tone="faint" style={{ marginTop: space.lg, marginBottom: space.xs }}>
                   {t('notes.completed', { count: done.length })}
                 </Text>
                 {done.map((it) => (
@@ -343,12 +343,12 @@ export default function NoteEditor() {
 
       <Sheet visible={sheet === 'more'} onClose={() => setSheet(null)}>
         <View style={styles.menu}>
-          <Row icon="Palette" color="rose" title={t('notes.menu.color')} onPress={() => setSheet('color')} />
-          <Row icon={note.locked ? 'LockOpen' : 'Lock'} color="slate" title={note.locked ? t('notes.menu.unlock') : t('notes.menu.lock')} onPress={toggleLock} />
-          <Row icon="History" color="teal" title={t('notes.menu.history')} onPress={openHistory} />
-          <Row icon="Share2" color="blue" title={t('notes.menu.share')} onPress={share} />
-          <Row icon={note.kind === 'note' ? 'ListChecks' : 'StickyNote'} color="green" title={note.kind === 'note' ? t('notes.menu.toList') : t('notes.menu.toNote')} onPress={convert} />
-          <Row icon="Trash2" danger title={t('notes.menu.delete')} onPress={confirmDelete} last />
+          <Row flat solid icon="Palette" color="rose" title={t('notes.menu.color')} onPress={() => setSheet('color')} />
+          <Row flat solid icon={note.locked ? 'LockOpen' : 'Lock'} color="slate" title={note.locked ? t('notes.menu.unlock') : t('notes.menu.lock')} onPress={toggleLock} />
+          <Row flat solid icon="History" color="teal" title={t('notes.menu.history')} onPress={openHistory} />
+          <Row flat solid icon="Share2" color="blue" title={t('notes.menu.share')} onPress={share} />
+          <Row flat solid icon={note.kind === 'note' ? 'ListChecks' : 'StickyNote'} color="green" title={note.kind === 'note' ? t('notes.menu.toList') : t('notes.menu.toNote')} onPress={convert} />
+          <Row flat solid icon="Trash2" danger title={t('notes.menu.delete')} onPress={confirmDelete} last />
         </View>
       </Sheet>
 
@@ -381,10 +381,12 @@ export default function NoteEditor() {
               {versions.map((v, i) => (
                 <Row
                   key={v.id}
+                  flat
+                  solid
                   icon="Undo2"
                   color="teal"
                   title={v.title || t('notes.untitled')}
-                  subtitle={`${formatAgo(v.savedAt)} · ${(v.body || v.items.map((x) => x.text).join(', ')).slice(0, 60)}`}
+                  subtitle={`${formatAgo(v.savedAt)}, ${(v.body || v.items.map((x) => x.text).join(', ')).slice(0, 60)}`}
                   last={i === versions.length - 1}
                   onPress={() =>
                     Alert.alert(t('notes.history.restoreTitle'), t('notes.history.restoreBody'), [

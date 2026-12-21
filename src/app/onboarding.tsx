@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCmsList, useT } from '@/cms';
 import { useSettings } from '@/store/settings';
 import { colors, paletteFor, radius, space } from '@/theme/tokens';
+import { CardArt, Rings } from '@/ui/Art';
 import { Button } from '@/ui/Button';
 import { Icon } from '@/ui/Icon';
 import { Field } from '@/ui/Primitives';
@@ -45,11 +46,7 @@ export default function Onboarding() {
   const pages = [...slides, { icon: 'name', color: 'blue', title: '', body: '' }];
 
   return (
-    <SafeAreaView style={styles.root}>
-      <View style={styles.skip}>
-        {!last ? <Button label={t('onboarding.skip')} variant="ghost" small onPress={() => goTo(total - 1)} /> : null}
-      </View>
-
+    <SafeAreaView style={styles.root} edges={['bottom']}>
       <FlatList
         ref={listRef}
         data={pages}
@@ -63,51 +60,61 @@ export default function Onboarding() {
         style={{ flex: 1 }}
         getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
         keyboardShouldPersistTaps="handled"
-        renderItem={({ item, index: i }) => (
-          <View style={[styles.page, { width, height: height || undefined }]}>
-            {i < slides.length ? (
-              <>
-                <View style={[styles.art, { backgroundColor: paletteFor(item.color).bg }]}>
-                  <View style={[styles.artInner, { backgroundColor: colors.surface }]}>
-                    <Icon name={item.icon} size={54} color={paletteFor(item.color).fg} strokeWidth={1.6} />
+        renderItem={({ item, index: i }) => {
+          const isName = i >= slides.length;
+          const p = paletteFor(item.color);
+          return (
+            <View style={[styles.page, { width, height: height || undefined }]}>
+              <View style={[styles.panel, { backgroundColor: isName ? colors.night : p.solid }]}>
+                {isName ? (
+                  <View style={styles.center}>
+                    <Rings size={250} a="#FFC21A" b="#FFFFFF" />
                   </View>
-                </View>
-                <Text variant="display" center>
-                  {item.title}
+                ) : (
+                  <>
+                    <View style={styles.panelArt} pointerEvents="none">
+                      <CardArt color={p.onSolid} size={320} />
+                    </View>
+                    <View style={styles.center}>
+                      <View style={[styles.sq, styles.sqBack]}>
+                        <Icon name="Sparkles" size={30} color={colors.brand} strokeWidth={2} />
+                      </View>
+                      <View style={[styles.sq, styles.sqFront]}>
+                        <Icon name={item.icon} size={72} color={colors.ink} strokeWidth={1.7} />
+                      </View>
+                    </View>
+                  </>
+                )}
+              </View>
+              <View style={styles.copy}>
+                <Text variant="display">{isName ? t('onboarding.name.title') : item.title}</Text>
+                <Text variant="body" tone="muted" style={{ maxWidth: 340 }}>
+                  {isName ? t('onboarding.name.body') : item.body}
                 </Text>
-                <Text variant="body" tone="muted" center style={{ maxWidth: 320 }}>
-                  {item.body}
-                </Text>
-              </>
-            ) : (
-              <>
-                <View style={[styles.art, { backgroundColor: colors.primarySoft }]}>
-                  <View style={styles.artInner}>
-                    <Icon name="HandHeart" size={54} color={colors.primary} strokeWidth={1.6} />
+                {isName ? (
+                  <View style={{ marginTop: space.md }}>
+                    <Field value={name} onChangeText={setName} placeholder={t('onboarding.name.placeholder')} autoCapitalize="words" returnKeyType="done" onSubmitEditing={finish} />
                   </View>
-                </View>
-                <Text variant="display" center>
-                  {t('onboarding.name.title')}
-                </Text>
-                <Text variant="body" tone="muted" center style={{ maxWidth: 320 }}>
-                  {t('onboarding.name.body')}
-                </Text>
-                <View style={{ alignSelf: 'stretch', marginTop: space.lg, paddingHorizontal: space.xl }}>
-                  <Field value={name} onChangeText={setName} placeholder={t('onboarding.name.placeholder')} autoCapitalize="words" returnKeyType="done" onSubmitEditing={finish} />
-                </View>
-              </>
-            )}
-          </View>
-        )}
+                ) : null}
+              </View>
+            </View>
+          );
+        }}
       />
 
+      {!last ? (
+        <View style={styles.skip}>
+          <Button label={t('onboarding.skip')} variant="secondary" small onPress={() => goTo(total - 1)} />
+        </View>
+      ) : null}
+
       <View style={styles.footer}>
-        <View style={styles.dots}>
+        <View style={styles.progress}>
           {pages.map((_, i) => (
-            <View key={i} style={[styles.dot, i === index && styles.dotActive]} />
+            <View key={i} style={[styles.seg, i <= index && styles.segOn]} />
           ))}
         </View>
-        <Button label={last ? t('onboarding.start') : t('onboarding.next')} full onPress={next} />
+        <Button label={last ? t('onboarding.start') : t('onboarding.next')} variant={last ? 'brand' : 'primary'} full onPress={next} />
         {last ? <Text variant="small" tone="faint" center>{t('onboarding.privacy')}</Text> : null}
       </View>
     </SafeAreaView>
@@ -116,12 +123,17 @@ export default function Onboarding() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
-  skip: { height: 46, alignItems: 'flex-end', paddingHorizontal: space.lg, justifyContent: 'center' },
-  page: { alignItems: 'center', justifyContent: 'center', gap: space.md, paddingHorizontal: space.xl, paddingBottom: space.xxl },
-  art: { width: 188, height: 188, borderRadius: 56, alignItems: 'center', justifyContent: 'center', marginBottom: space.xl },
-  artInner: { width: 112, height: 112, borderRadius: 36, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
-  footer: { paddingHorizontal: space.xl, paddingBottom: space.xl, gap: space.lg },
-  dots: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.borderStrong },
-  dotActive: { width: 22, backgroundColor: colors.primary },
+  skip: { position: 'absolute', top: 14, right: space.lg },
+  page: { paddingBottom: space.md },
+  panel: { flex: 1.15, borderBottomLeftRadius: 44, borderBottomRightRadius: 44, overflow: 'hidden', minHeight: 240 },
+  panelArt: { position: 'absolute', left: -110, bottom: -120 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  sq: { width: 150, height: 150, borderRadius: 42, alignItems: 'center', justifyContent: 'center' },
+  sqBack: { position: 'absolute', backgroundColor: colors.ink, transform: [{ rotate: '10deg' }, { translateX: 38 }, { translateY: 22 }], alignItems: 'flex-end', justifyContent: 'flex-end', padding: 22 },
+  sqFront: { backgroundColor: colors.surface, transform: [{ rotate: '-7deg' }, { translateX: -14 }] },
+  copy: { flex: 1, paddingHorizontal: space.xl + 4, paddingTop: space.xxl, gap: space.md },
+  footer: { paddingHorizontal: space.xl, paddingBottom: space.lg, gap: space.lg },
+  progress: { flexDirection: 'row', gap: 6 },
+  seg: { flex: 1, height: 4, borderRadius: 2, backgroundColor: colors.surfaceAlt },
+  segOn: { backgroundColor: colors.ink },
 });

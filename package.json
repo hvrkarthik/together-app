@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/bricolage-grotesque": "^0.4.2",
     "@expo-google-fonts/inter": "^0.4.3",
-    "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
     "@react-native-community/datetimepicker": "^9.2.1",
     "@react-native-ml-kit/text-recognition": "^2.0.0",
     "expo": "~58.1.4",

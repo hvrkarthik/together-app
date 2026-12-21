@@ -11,7 +11,7 @@ export ANDROID_HOME ANDROID_SDK_ROOT="$ANDROID_HOME" NODE_ENV=production
 
 npx expo prebuild --platform android --clean
 echo "sdk.dir=$ANDROID_HOME" > android/local.properties
-(cd android && ./gradlew --no-daemon ${GRADLE_EXTRA:-} :app:bundleRelease :app:assembleRelease)
+(cd android && ./gradlew --no-daemon "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" ${GRADLE_EXTRA:-} :app:bundleRelease :app:assembleRelease)
 
 echo
 echo "AAB (upload to Play): android/app/build/outputs/bundle/release/app-release.aab"

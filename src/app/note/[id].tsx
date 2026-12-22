@@ -343,12 +343,12 @@ export default function NoteEditor() {
 
       <Sheet visible={sheet === 'more'} onClose={() => setSheet(null)}>
         <View style={styles.menu}>
-          <Row flat solid icon="Palette" color="rose" title={t('notes.menu.color')} onPress={() => setSheet('color')} />
-          <Row flat solid icon={note.locked ? 'LockOpen' : 'Lock'} color="slate" title={note.locked ? t('notes.menu.unlock') : t('notes.menu.lock')} onPress={toggleLock} />
-          <Row flat solid icon="History" color="teal" title={t('notes.menu.history')} onPress={openHistory} />
-          <Row flat solid icon="Share2" color="blue" title={t('notes.menu.share')} onPress={share} />
-          <Row flat solid icon={note.kind === 'note' ? 'ListChecks' : 'StickyNote'} color="green" title={note.kind === 'note' ? t('notes.menu.toList') : t('notes.menu.toNote')} onPress={convert} />
-          <Row flat solid icon="Trash2" danger title={t('notes.menu.delete')} onPress={confirmDelete} last />
+          <Row flat icon="Palette" color="rose" title={t('notes.menu.color')} onPress={() => setSheet('color')} />
+          <Row flat icon={note.locked ? 'LockOpen' : 'Lock'} color="slate" title={note.locked ? t('notes.menu.unlock') : t('notes.menu.lock')} onPress={toggleLock} />
+          <Row flat icon="History" color="teal" title={t('notes.menu.history')} onPress={openHistory} />
+          <Row flat icon="Share2" color="blue" title={t('notes.menu.share')} onPress={share} />
+          <Row flat icon={note.kind === 'note' ? 'ListChecks' : 'StickyNote'} color="green" title={note.kind === 'note' ? t('notes.menu.toList') : t('notes.menu.toNote')} onPress={convert} />
+          <Row flat icon="Trash2" danger title={t('notes.menu.delete')} onPress={confirmDelete} last />
         </View>
       </Sheet>
 
@@ -382,7 +382,6 @@ export default function NoteEditor() {
                 <Row
                   key={v.id}
                   flat
-                  solid
                   icon="Undo2"
                   color="teal"
                   title={v.title || t('notes.untitled')}

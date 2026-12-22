@@ -13,7 +13,7 @@ interface Props {
 }
 
 /** Thin wrapper so every screen draws icons the same way (name comes from CMS or code). */
-export function Icon({ name, size = 20, color = colors.ink, strokeWidth = 1.6 }: Props) {
+export function Icon({ name, size = 20, color = colors.ink, strokeWidth = 1.9 }: Props) {
   const Cmp = (Lucide as unknown as Record<string, React.ComponentType<any>>)[name] ?? Lucide.Circle;
-  return <Cmp size={size} color={color} strokeWidth={strokeWidth * 0.8} />;
+  return <Cmp size={size} color={color} strokeWidth={strokeWidth * 0.85} />;
 }

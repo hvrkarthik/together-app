@@ -5,8 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useCmsList, useT } from '@/cms';
 import { useSettings } from '@/store/settings';
-import { colors, paletteFor, radius, space } from '@/theme/tokens';
-import { CardArt, Rings } from '@/ui/Art';
+import { colors, paletteFor, radius, shadow, space } from '@/theme/tokens';
+import { Rings, Sheen } from '@/ui/Art';
 import { Button } from '@/ui/Button';
 import { Icon } from '@/ui/Icon';
 import { Field } from '@/ui/Primitives';
@@ -65,25 +65,23 @@ export default function Onboarding() {
           const p = paletteFor(item.color);
           return (
             <View style={[styles.page, { width, height: height || undefined }]}>
-              <View style={[styles.panel, { backgroundColor: isName ? colors.brand : p.solid }]}>
+              <View style={[styles.panel, { backgroundColor: isName ? colors.hero : p.bg }]}>
+                <View style={StyleSheet.absoluteFill} pointerEvents="none">
+                  <Sheen width={width} height={420} tint="#FFFFFF" shade={isName ? colors.accent : p.fg} />
+                </View>
                 {isName ? (
                   <View style={styles.center}>
-                    <Rings size={250} a="#FFFFFF" b={colors.ink} />
+                    <Rings size={240} a={colors.ink} b={colors.brand} stroke={5} />
                   </View>
                 ) : (
-                  <>
-                    <View style={styles.panelArt} pointerEvents="none">
-                      <CardArt color={p.onSolid} size={320} />
+                  <View style={styles.center}>
+                    <View style={[styles.sq, styles.sqBack, { backgroundColor: p.solid }]}>
+                      <Icon name="Sparkles" size={28} color={p.onSolid} strokeWidth={1.8} />
                     </View>
-                    <View style={styles.center}>
-                      <View style={[styles.sq, styles.sqBack]}>
-                        <Icon name="Sparkles" size={30} color={colors.surface} strokeWidth={2} />
-                      </View>
-                      <View style={[styles.sq, styles.sqFront]}>
-                        <Icon name={item.icon} size={72} color={colors.ink} strokeWidth={1.7} />
-                      </View>
+                    <View style={[styles.sq, styles.sqFront]}>
+                      <Icon name={item.icon} size={66} color={p.fg} strokeWidth={1.5} />
                     </View>
-                  </>
+                  </View>
                 )}
               </View>
               <View style={styles.copy}>
@@ -125,15 +123,14 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   skip: { position: 'absolute', top: 14, right: space.lg },
   page: { paddingBottom: space.md },
-  panel: { flex: 1.15, borderBottomLeftRadius: 44, borderBottomRightRadius: 44, overflow: 'hidden', minHeight: 240 },
-  panelArt: { position: 'absolute', left: -110, bottom: -120 },
+  panel: { flex: 1.15, borderBottomLeftRadius: 40, borderBottomRightRadius: 40, overflow: 'hidden', minHeight: 240 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  sq: { width: 150, height: 150, borderRadius: 42, alignItems: 'center', justifyContent: 'center' },
-  sqBack: { position: 'absolute', backgroundColor: 'rgba(255,255,255,0.28)', transform: [{ rotate: '10deg' }, { translateX: 38 }, { translateY: 22 }], alignItems: 'flex-end', justifyContent: 'flex-end', padding: 22 },
-  sqFront: { backgroundColor: colors.surface, transform: [{ rotate: '-7deg' }, { translateX: -14 }] },
+  sq: { width: 146, height: 146, borderRadius: 40, alignItems: 'center', justifyContent: 'center' },
+  sqBack: { position: 'absolute', opacity: 0.22, transform: [{ rotate: '10deg' }, { translateX: 38 }, { translateY: 22 }], alignItems: 'flex-end', justifyContent: 'flex-end', padding: 22 },
+  sqFront: { backgroundColor: colors.surface, transform: [{ rotate: '-7deg' }, { translateX: -14 }], ...shadow.raised },
   copy: { flex: 1, paddingHorizontal: space.xl + 4, paddingTop: space.xxl, gap: space.md },
   footer: { paddingHorizontal: space.xl, paddingBottom: space.lg, gap: space.lg },
   progress: { flexDirection: 'row', gap: 6 },
-  seg: { flex: 1, height: 4, borderRadius: 2, backgroundColor: colors.surfaceAlt },
-  segOn: { backgroundColor: colors.brand },
+  seg: { flex: 1, height: 3, borderRadius: 2, backgroundColor: colors.borderStrong },
+  segOn: { backgroundColor: colors.ink },
 });

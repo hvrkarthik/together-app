@@ -65,8 +65,8 @@ export default function Settings() {
 
       <SectionHeader title={t('settings.privacy')} />
       <Card style={{ padding: 0 }}>
-        <Row icon="Fingerprint" color="blue" solid title={t('settings.lock.title')} subtitle={t('settings.lock.body')} trailing={sw(s.appLock, toggleLock)} />
-        <Row icon="Vibrate" color="amber" solid title={t('settings.shake.title')} subtitle={t('settings.shake.body')} trailing={sw(s.shakeToUndo, (v) => s.set('shakeToUndo', v))} last />
+        <Row icon="Fingerprint" color="blue" title={t('settings.lock.title')} subtitle={t('settings.lock.body')} trailing={sw(s.appLock, toggleLock)} />
+        <Row icon="Vibrate" color="amber" title={t('settings.shake.title')} subtitle={t('settings.shake.body')} trailing={sw(s.shakeToUndo, (v) => s.set('shakeToUndo', v))} last />
       </Card>
 
       <SectionHeader title={t('settings.content.title')} />

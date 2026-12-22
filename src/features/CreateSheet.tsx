@@ -49,7 +49,7 @@ export function CreateSheet() {
       <View style={styles.grid}>
         {OPTIONS.map((o) => (
           <Tap key={o.key} onPress={() => go(o.key)} pressedScale={0.98} style={styles.item}>
-            <IconTile name={o.icon} color={o.color} solid size={52} />
+            <IconTile name={o.icon} color={o.color} size={48} />
             <View style={{ flex: 1 }}>
               <Text variant="heading">{t(`create.options.${o.key}.title`)}</Text>
               <Text variant="small" tone="muted" numberOfLines={1}>

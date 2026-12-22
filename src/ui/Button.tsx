@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import React from 'react';
+import { ActivityIndicator, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
-import { colors, radius } from '@/theme/tokens';
-import { haptic } from './haptics';
+import { colors, shadow } from '@/theme/tokens';
 import { Icon } from './Icon';
 import { OnGreyContext } from './Primitives';
 import { Tap } from './Tap';
@@ -23,16 +22,16 @@ interface Props {
 }
 
 const bg: Record<Variant, string> = {
-  primary: colors.brand,
+  primary: colors.ink,
   dark: colors.ink,
   brand: colors.brand,
-  secondary: colors.surfaceAlt,
+  secondary: colors.surface,
   ghost: 'transparent',
   danger: colors.dangerSoft,
   soft: colors.surfaceAlt,
 };
 const fg: Record<Variant, string> = {
-  primary: colors.ink,
+  primary: colors.inkInverse,
   dark: colors.inkInverse,
   brand: colors.ink,
   secondary: colors.ink,
@@ -40,48 +39,18 @@ const fg: Record<Variant, string> = {
   danger: colors.danger,
   soft: colors.ink,
 };
-/** The solid "lip" under tactile buttons (primary and brand) */
-const edge: Partial<Record<Variant, string>> = { primary: colors.brandLip, brand: colors.brandLip, dark: '#6A6E78' };
-const LIP = 4;
 
+/**
+ * One button shape throughout: a full pill with a medium label and an optional
+ * leading icon. Primary is ink, everything else stays quiet, so each screen has
+ * a single obvious action.
+ */
 export function Button({ label, onPress, variant = 'primary', icon, loading, disabled, small, full, style }: Props) {
   const inactive = disabled || loading;
-  const onGrey = React.useContext(OnGreyContext);
-  const [down, setDown] = useState(false);
-  const h = small ? 40 : 54;
-  const content = loading ? (
-    <ActivityIndicator color={fg[variant]} />
-  ) : (
-    <View style={styles.row}>
-      {icon ? <Icon name={icon} size={small ? 16 : 19} color={fg[variant]} strokeWidth={2.2} /> : null}
-      <Text variant={small ? 'smallStrong' : 'heading'} numberOfLines={1} style={{ color: fg[variant] }}>
-        {label}
-      </Text>
-    </View>
-  );
-
-  const lip = edge[variant];
-  if (lip && !small) {
-    // Tactile button: face sits on a solid edge and drops onto it when pressed.
-    return (
-      <View style={[styles.lipWrap, { paddingBottom: LIP, backgroundColor: lip }, full && styles.full, inactive && { opacity: 0.4 }, style]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={label}
-          disabled={inactive}
-          onPressIn={() => setDown(true)}
-          onPressOut={() => setDown(false)}
-          onPress={() => {
-            haptic.tap();
-            onPress?.();
-          }}
-          style={[styles.face, { height: h, backgroundColor: bg[variant], transform: [{ translateY: down ? LIP - 1 : 0 }] }]}
-        >
-          {content}
-        </Pressable>
-      </View>
-    );
-  }
+  const onCard = React.useContext(OnGreyContext);
+  const h = small ? 38 : 52;
+  const face = variant === 'secondary' && onCard ? colors.surfaceAlt : bg[variant];
+  const outlined = variant === 'secondary' && !onCard;
 
   return (
     <Tap
@@ -89,46 +58,60 @@ export function Button({ label, onPress, variant = 'primary', icon, loading, dis
       accessibilityLabel={label}
       disabled={inactive}
       onPress={onPress}
+      pressedScale={small ? 0.94 : 0.975}
       style={[
         styles.base,
-        { height: h, paddingHorizontal: small ? 16 : 24, backgroundColor: onGrey && (variant === 'secondary' || variant === 'soft') ? colors.surface : bg[variant] },
-        small && { borderRadius: radius.pill },
+        { height: h, borderRadius: h / 2, paddingHorizontal: small ? 16 : 26, backgroundColor: face },
+        outlined && { borderWidth: StyleSheet.hairlineWidth, borderColor: colors.borderStrong },
+        variant === 'primary' && !inactive && shadow.card,
         full && styles.full,
-        inactive && { opacity: 0.4 },
+        inactive && { opacity: 0.38 },
         style,
       ]}
     >
-      {content}
+      {loading ? (
+        <ActivityIndicator color={fg[variant]} size="small" />
+      ) : (
+        <View style={styles.row}>
+          {icon ? <Icon name={icon} size={small ? 15 : 18} color={fg[variant]} strokeWidth={2} /> : null}
+          <Text variant={small ? 'smallStrong' : 'heading'} numberOfLines={1} style={{ color: fg[variant] }}>
+            {label}
+          </Text>
+        </View>
+      )}
     </Tap>
   );
 }
 
 export function IconButton({
-  icon, onPress, label, tone = 'ink', filled, size = 42, inverse,
+  icon, onPress, label, tone = 'ink', filled, size = 40, inverse,
 }: { icon: string; onPress?: () => void; label: string; tone?: 'ink' | 'primary' | 'danger'; filled?: boolean; size?: number; inverse?: boolean }) {
+  const onCard = React.useContext(OnGreyContext);
   const color = inverse ? colors.inkInverse : tone === 'danger' ? colors.danger : colors.ink;
   return (
     <Tap
       accessibilityRole="button"
       accessibilityLabel={label}
-      hitSlop={6}
+      hitSlop={8}
       onPress={onPress}
       pressedScale={0.9}
       style={[
         styles.iconBtn,
         { width: size, height: size, borderRadius: size / 2 },
-        filled && { backgroundColor: inverse ? 'rgba(255,255,255,0.16)' : colors.surfaceAlt },
+        filled && {
+          backgroundColor: inverse ? 'rgba(255,255,255,0.18)' : onCard ? colors.surfaceAlt : colors.surface,
+          borderWidth: !inverse && !onCard ? StyleSheet.hairlineWidth : 0,
+          borderColor: colors.border,
+        },
       ]}
     >
-      <Icon name={icon} size={20} color={color} strokeWidth={2} />
+      <Icon name={icon} size={19} color={color} strokeWidth={1.9} />
     </Tap>
   );
 }
 
 const styles = StyleSheet.create({
-  base: { borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
-  lipWrap: { borderRadius: radius.md, overflow: 'hidden', alignSelf: 'flex-start' },
-  face: { borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
+  base: { alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start' },
   full: { alignSelf: 'stretch' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   iconBtn: { alignItems: 'center', justifyContent: 'center' },

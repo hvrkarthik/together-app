@@ -1,49 +1,61 @@
 import React from 'react';
-import { View } from 'react-native';
-import Svg, { Circle, Rect, Path } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-/** Two overlapping rings: the Together mark, reused as a quiet motif. */
-export function Rings({ size = 120, a = '#FFC21A', b = '#000000', opacity = 1, outline }: { size?: number; a?: string; b?: string; opacity?: number; outline?: boolean }) {
+let seq = 0;
+const nextId = () => `tg${(seq += 1)}`;
+
+/** Two linked rings: the Together mark. Drawn as hairlines so it stays quiet. */
+export function Rings({ size = 120, a = '#17181C', b = '#FFB300', opacity = 1, stroke = 6 }: { size?: number; a?: string; b?: string; opacity?: number; stroke?: number }) {
   return (
-    <Svg width={size} height={size * 0.62} viewBox="0 0 200 124" opacity={opacity}>
-      {outline ? <Circle cx="68" cy="62" r="49" fill="none" stroke={a} strokeWidth="10" /> : <Circle cx="68" cy="62" r="54" fill={a} />}
-      <Circle cx="132" cy="62" r="54" fill="none" stroke={b} strokeWidth="10" />
+    <Svg width={size} height={size * 0.64} viewBox="0 0 200 128" opacity={opacity}>
+      <Circle cx="74" cy="64" r="54" fill="none" stroke={a} strokeWidth={stroke} />
+      <Circle cx="126" cy="64" r="54" fill="none" stroke={b} strokeWidth={stroke} />
     </Svg>
   );
 }
 
-/** Big faded rings for the corner of a coloured card. */
-export function CardArt({ color, size = 220 }: { color: string; size?: number }) {
-  // viewBox is padded so the thick ring is never clipped by the SVG's own bounds
-  const m = (size * 40) / 220;
+/**
+ * A soft diagonal wash plus a light bloom in one corner. Laid over a tinted
+ * surface it gives the card depth without any texture or clip-art.
+ */
+export function Sheen({ width, height, tint = '#FFFFFF', shade = '#000000' }: { width: number; height: number; tint?: string; shade?: string }) {
+  const g = React.useMemo(nextId, []);
   return (
-    <View style={{ margin: -m }}>
-      <Svg width={size + 2 * m} height={size + 2 * m} viewBox="-40 -40 300 300">
-        <Circle cx="150" cy="70" r="92" fill="none" stroke={color} strokeWidth="22" opacity={0.16} />
-        <Circle cx="190" cy="150" r="60" fill={color} opacity={0.12} />
-      </Svg>
-    </View>
+    <Svg width={width} height={height}>
+      <Defs>
+        <RadialGradient id={`${g}a`} cx="78%" cy="12%" r="78%">
+          <Stop offset="0" stopColor={tint} stopOpacity="0.72" />
+          <Stop offset="1" stopColor={tint} stopOpacity="0" />
+        </RadialGradient>
+        <LinearGradient id={`${g}b`} x1="0" y1="0" x2="0.35" y2="1">
+          <Stop offset="0" stopColor={shade} stopOpacity="0" />
+          <Stop offset="1" stopColor={shade} stopOpacity="0.1" />
+        </LinearGradient>
+      </Defs>
+      <Rect width={width} height={height} fill={`url(#${g}a)`} />
+      <Rect width={width} height={height} fill={`url(#${g}b)`} />
+    </Svg>
   );
 }
 
-/** Dotted grid texture used on the dark hero card. */
-export function DotGrid({ width, height, color = '#FFFFFF', opacity = 0.09 }: { width: number; height: number; color?: string; opacity?: number }) {
-  const gap = 16;
-  const dots: React.ReactNode[] = [];
-  for (let x = gap / 2; x < width; x += gap) {
-    for (let y = gap / 2; y < height; y += gap) {
-      dots.push(<Circle key={`${x}-${y}`} cx={x} cy={y} r={1.2} fill={color} />);
-    }
-  }
+/** A single soft orb, used to give flat colour somewhere to fall away to. */
+export function Glow({ size, color = '#FFFFFF', opacity = 0.5 }: { size: number; color?: string; opacity?: number }) {
+  const g = React.useMemo(nextId, []);
   return (
-    <Svg width={width} height={height} opacity={opacity}>
-      {dots}
+    <Svg width={size} height={size}>
+      <Defs>
+        <RadialGradient id={g} cx="50%" cy="50%" r="50%">
+          <Stop offset="0" stopColor={color} stopOpacity={opacity} />
+          <Stop offset="1" stopColor={color} stopOpacity="0" />
+        </RadialGradient>
+      </Defs>
+      <Circle cx={size / 2} cy={size / 2} r={size / 2} fill={`url(#${g})`} />
     </Svg>
   );
 }
 
 /** Small circular progress used on checklists. */
-export function ProgressRing({ progress, size = 28, color = '#000', track = '#E4E4E1', stroke = 3.5 }: { progress: number; size?: number; color?: string; track?: string; stroke?: number }) {
+export function ProgressRing({ progress, size = 28, color = '#17181C', track = '#E4E4E1', stroke = 3 }: { progress: number; size?: number; color?: string; track?: string; stroke?: number }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return (

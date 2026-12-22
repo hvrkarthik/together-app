@@ -8,10 +8,10 @@ import { computeBalances } from '@/lib/splits';
 import { useData } from '@/store/data';
 import { useSettings } from '@/store/settings';
 import type { Note, Space } from '@/store/types';
-import { colors, fonts, paletteFor, radius, space } from '@/theme/tokens';
-import { CardArt, ProgressRing } from '@/ui/Art';
+import { colors, fonts, paletteFor, radius, shadow, space } from '@/theme/tokens';
+import { ProgressRing } from '@/ui/Art';
 import { Icon } from '@/ui/Icon';
-import { Avatar } from '@/ui/Primitives';
+import { Avatar, Card, Divider, IconTile } from '@/ui/Primitives';
 import { Tap } from '@/ui/Tap';
 import { Text } from '@/ui/Text';
 
@@ -56,12 +56,11 @@ export function useNetBalance(): number {
   }, [spaces, members, expenses, settlements]);
 }
 
-/** Flat list row for a note or checklist. */
-export function NoteCard({ note, onPress }: { note: Note; onPress: () => void }) {
+/** One row of the notes list. Sits inside a card, so it draws its own divider. */
+export function NoteCard({ note, onPress, last }: { note: Note; onPress: () => void; last?: boolean }) {
   const t = useT();
   const items = useData((s) => s.items);
   const spaces = useData((s) => s.spaces);
-  const p = paletteFor(note.color);
   const own = items.filter((i) => i.noteId === note.id);
   const done = own.filter((i) => i.done).length;
   const spaceName = note.spaceId ? spaces.find((s) => s.id === note.spaceId)?.name : null;
@@ -73,55 +72,56 @@ export function NoteCard({ note, onPress }: { note: Note; onPress: () => void })
       : note.body.replace(/\s+/g, ' ');
 
   return (
-    <Tap onPress={onPress} pressedScale={0.985} style={styles.row}>
-      <View style={[styles.mark, { backgroundColor: p.solid }]}>
-        <Icon name={note.locked ? 'Lock' : note.kind === 'list' ? 'ListChecks' : 'StickyNote'} size={19} color={p.onSolid} strokeWidth={2.2} />
-      </View>
-      <View style={styles.body}>
-        <View style={styles.titleRow}>
-          <Text variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
-            {note.title || (note.kind === 'list' ? t('notes.untitledList') : t('notes.untitled'))}
-          </Text>
-          {note.pinned ? <Icon name="Pin" size={13} color={colors.inkFaint} /> : null}
-        </View>
-        {preview ? (
-          <Text variant="small" tone="muted" numberOfLines={1}>
-            {preview}
-          </Text>
-        ) : null}
-        <View style={styles.meta}>
-          {spaceName ? (
-            <Text variant="caption" tone="muted" numberOfLines={1} style={{ maxWidth: 120 }}>
-              {spaceName}
+    <View>
+      <Tap onPress={onPress} pressedScale={0.99} style={styles.row}>
+        <IconTile name={note.locked ? 'Lock' : note.kind === 'list' ? 'ListChecks' : 'StickyNote'} color={note.color} size={40} />
+        <View style={styles.body}>
+          <View style={styles.titleRow}>
+            <Text variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
+              {note.title || (note.kind === 'list' ? t('notes.untitledList') : t('notes.untitled'))}
+            </Text>
+            {note.pinned ? <Icon name="Pin" size={13} color={colors.inkFaint} /> : null}
+          </View>
+          {preview ? (
+            <Text variant="small" tone="muted" numberOfLines={1} style={{ marginTop: 1 }}>
+              {preview}
             </Text>
           ) : null}
-          {note.reminderAt ? (
-            <View style={styles.inline}>
-              <Icon name="Bell" size={12} color={overdue ? colors.danger : colors.accent} />
-              <Text variant="caption" tone={overdue ? 'danger' : 'accent'}>
-                {formatWhen(note.reminderAt)}
+          <View style={styles.meta}>
+            {spaceName ? (
+              <Text variant="caption" tone="muted" numberOfLines={1} style={{ maxWidth: 120 }}>
+                {spaceName}
               </Text>
-            </View>
-          ) : (
-            <Text variant="caption" tone="faint">
-              {formatAgo(note.updatedAt)}
+            ) : null}
+            {note.reminderAt ? (
+              <View style={styles.inline}>
+                <Icon name="Bell" size={12} color={overdue ? colors.danger : colors.accent} />
+                <Text variant="caption" tone={overdue ? 'danger' : 'accent'}>
+                  {formatWhen(note.reminderAt)}
+                </Text>
+              </View>
+            ) : (
+              <Text variant="caption" tone="faint">
+                {formatAgo(note.updatedAt)}
+              </Text>
+            )}
+          </View>
+        </View>
+        {note.kind === 'list' && own.length > 0 ? (
+          <View style={styles.ring} accessibilityLabel={t('notes.progress', { done, total: own.length })}>
+            <ProgressRing progress={done / own.length} size={34} color={done === own.length ? colors.success : colors.ink} />
+            <Text style={styles.ringText}>
+              {done}/{own.length}
             </Text>
-          )}
-        </View>
-      </View>
-      {note.kind === 'list' && own.length > 0 ? (
-        <View style={styles.ring} accessibilityLabel={t('notes.progress', { done, total: own.length })}>
-          <ProgressRing progress={done / own.length} size={34} color={done === own.length ? colors.success : colors.ink} />
-          <Text style={styles.ringText}>
-            {done}/{own.length}
-          </Text>
-        </View>
-      ) : null}
-    </Tap>
+          </View>
+        ) : null}
+      </Tap>
+      {last ? null : <View style={styles.rowDivider} />}
+    </View>
   );
 }
 
-/** Full-width colour card: the main way a space is shown. */
+/** Full-width card: the main way a space is shown. */
 export function SpaceCard({ space: sp, onPress }: { space: Space; onPress: () => void }) {
   const t = useT();
   const currency = useSettings((s) => s.currency);
@@ -130,10 +130,9 @@ export function SpaceCard({ space: sp, onPress }: { space: Space; onPress: () =>
   const notes = useData((s) => s.notes).filter((n) => n.spaceId === sp.id);
   const expenses = useData((s) => s.expenses).filter((e) => e.spaceId === sp.id);
   const balance = useMyBalance(sp.id);
-  const ink = p.onSolid;
   const label =
     expenses.length === 0
-      ? null
+      ? t('spaces.counts', { notes: notes.length, expenses: expenses.length })
       : balance === 0
         ? t('spaces.expenses.settledUp')
         : balance > 0
@@ -141,58 +140,62 @@ export function SpaceCard({ space: sp, onPress }: { space: Space; onPress: () =>
           : t('spaces.expenses.youOwe', { amount: formatMoney(-balance, currency) });
 
   return (
-    <Tap onPress={onPress} pressedScale={0.97} style={[styles.spaceCard, { backgroundColor: p.solid }]}>
-      <View style={styles.cardArt} pointerEvents="none">
-        <CardArt color={ink} size={240} />
-      </View>
-      <View style={styles.cardTop}>
-        <View style={[styles.spaceIcon, { backgroundColor: ink === '#FFFFFF' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)' }]}>
-          <Icon name={sp.icon} size={22} color={ink} strokeWidth={2.2} />
+    <Card onPress={onPress} style={styles.spaceCard}>
+      <View style={styles.spaceTop}>
+        <IconTile name={sp.icon} color={sp.color} solid size={48} />
+        <View style={{ flex: 1 }}>
+          <Text variant="title" numberOfLines={1}>
+            {sp.name}
+          </Text>
+          <Text variant="small" tone="muted" numberOfLines={1} style={{ marginTop: 1 }}>
+            {t('spaces.counts', { notes: notes.length, expenses: expenses.length })}
+          </Text>
         </View>
+        <Icon name="ChevronRight" size={18} color={colors.inkFaint} strokeWidth={2} />
+      </View>
+      <View style={{ marginHorizontal: -space.lg, marginVertical: space.md }}>
+        <Divider />
+      </View>
+      <View style={styles.spaceFoot}>
         <View style={styles.stack}>
           {members.slice(0, 4).map((m, i) => (
-            <View key={m.id} style={{ marginLeft: i === 0 ? 0 : -10 }}>
-              <Avatar name={m.name} size={30} color="slate" ring={p.solid} />
+            <View key={m.id} style={{ marginLeft: i === 0 ? 0 : -9 }}>
+              <Avatar name={m.name} size={26} ring={colors.surface} />
             </View>
           ))}
-        </View>
-      </View>
-      <View>
-        <Text variant="title" numberOfLines={1} style={{ color: ink, fontSize: 27, lineHeight: 31 }}>
-          {sp.name}
-        </Text>
-        <Text variant="small" style={{ color: ink, opacity: 0.78, marginTop: 2 }}>
-          {t('spaces.counts', { notes: notes.length, expenses: expenses.length })}
-        </Text>
-        {label ? (
-          <View style={[styles.pill, { backgroundColor: ink === '#FFFFFF' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)' }]}>
-            <Text variant="smallStrong" style={{ color: ink }}>
-              {label}
+          {members.length > 4 ? (
+            <Text variant="caption" tone="faint" style={{ marginLeft: 6 }}>
+              +{members.length - 4}
             </Text>
-          </View>
-        ) : null}
+          ) : null}
+        </View>
+        <Text
+          variant="smallStrong"
+          numberOfLines={1}
+          style={{ color: expenses.length === 0 ? colors.inkFaint : balance > 0 ? colors.success : balance < 0 ? colors.danger : p.fg }}
+        >
+          {label}
+        </Text>
       </View>
-    </Tap>
+    </Card>
   );
 }
 
-/** Compact colour card for horizontal strips. */
+/** Compact card for the horizontal strip on Home. */
 export function SpaceTile({ space: sp, onPress }: { space: Space; onPress: () => void }) {
   const t = useT();
-  const p = paletteFor(sp.color);
+  const currency = useSettings((s) => s.currency);
   const members = useData((s) => s.members).filter((m) => m.spaceId === sp.id);
+  const balance = useMyBalance(sp.id);
   return (
-    <Tap onPress={onPress} pressedScale={0.96} style={[styles.tileCard, { backgroundColor: p.solid }]}>
-      <View style={styles.tileArt} pointerEvents="none">
-        <CardArt color={p.onSolid} size={150} />
-      </View>
-      <Icon name={sp.icon} size={22} color={p.onSolid} strokeWidth={2.2} />
+    <Tap onPress={onPress} pressedScale={0.96} style={styles.tileCard}>
+      <IconTile name={sp.icon} color={sp.color} size={40} />
       <View>
-        <Text variant="heading" numberOfLines={1} style={{ color: p.onSolid, fontFamily: fonts.bodyMedium, fontSize: 17 }}>
+        <Text variant="heading" numberOfLines={1}>
           {sp.name}
         </Text>
-        <Text variant="caption" style={{ color: p.onSolid, opacity: 0.78 }}>
-          {t('spaces.memberCount', { count: members.length })}
+        <Text variant="caption" tone="faint" numberOfLines={1} style={{ marginTop: 1 }}>
+          {balance === 0 ? t('spaces.memberCount', { count: members.length }) : formatMoney(Math.abs(balance), currency)}
         </Text>
       </View>
     </Tap>
@@ -200,20 +203,26 @@ export function SpaceTile({ space: sp, onPress }: { space: Space; onPress: () =>
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
-  mark: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  body: { flex: 1, gap: 1 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 13 },
+  rowDivider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border, marginLeft: 40 + space.md },
+  body: { flex: 1 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 3 },
   inline: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   ring: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
-  ringText: { position: 'absolute', fontFamily: fonts.bodySemi, fontSize: 9.5, color: colors.ink },
-  spaceCard: { borderRadius: radius.xl, padding: 20, height: 172, justifyContent: 'space-between', overflow: 'hidden' },
-  cardArt: { position: 'absolute', right: -50, top: -40 },
-  cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  spaceIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  ringText: { position: 'absolute', fontFamily: fonts.mono, fontSize: 9, color: colors.ink },
+  spaceCard: { padding: space.lg },
+  spaceTop: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  spaceFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
   stack: { flexDirection: 'row', alignItems: 'center' },
-  pill: { alignSelf: 'flex-start', marginTop: 10, paddingHorizontal: 12, height: 28, borderRadius: radius.pill, justifyContent: 'center' },
-  tileCard: { width: 148, height: 124, borderRadius: radius.lg, padding: 14, justifyContent: 'space-between', overflow: 'hidden' },
-  tileArt: { position: 'absolute', right: -40, top: -30 },
+  tileCard: {
+    width: 150,
+    borderRadius: radius.lg,
+    padding: 14,
+    gap: 14,
+    backgroundColor: colors.surface,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+    ...shadow.card,
+  },
 });

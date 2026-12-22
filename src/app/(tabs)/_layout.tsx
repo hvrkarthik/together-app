@@ -44,7 +44,7 @@ function TabBar({ state, navigateToTab }: BottomTabBarProps) {
                 }}
                 style={styles.fab}
               >
-                <Icon name="Plus" size={28} color={colors.ink} strokeWidth={2.8} />
+                <Icon name="Plus" size={26} color={colors.inkInverse} strokeWidth={2.4} />
               </Tap>
             </View>
           );
@@ -61,11 +61,10 @@ function TabBar({ state, navigateToTab }: BottomTabBarProps) {
             }}
             style={styles.item}
           >
-            <Icon name={tab.icon} size={24} color={focused ? colors.ink : colors.inkFaint} strokeWidth={focused ? 2.5 : 1.8} />
-            <Text variant="caption" style={{ color: focused ? colors.ink : colors.inkFaint, fontFamily: fonts.bodyMedium }}>
+            <Icon name={tab.icon} size={23} color={focused ? colors.ink : colors.inkFaint} strokeWidth={focused ? 2.2 : 1.8} />
+            <Text variant="caption" style={{ color: focused ? colors.ink : colors.inkFaint, fontFamily: focused ? fonts.bodyMedium : fonts.body }}>
               {label}
             </Text>
-            <View style={[styles.dot, focused && { backgroundColor: colors.brand }]} />
           </Tap>
         );
       })}
@@ -95,21 +94,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.border,
-    paddingTop: 10,
+    paddingTop: 9,
   },
-  item: { flex: 1, alignItems: 'center', gap: 2, paddingTop: 2 },
-  dot: { width: 18, height: 4, borderRadius: 2, backgroundColor: 'transparent', marginTop: 2 },
+  item: { flex: 1, alignItems: 'center', gap: 4, paddingTop: 2 },
   centerSlot: { flex: 1, alignItems: 'center' },
   fab: {
-    width: 58,
-    height: 58,
-    borderRadius: 20,
-    backgroundColor: colors.brand,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: colors.ink,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: -26,
-    borderBottomWidth: 4,
-    borderBottomColor: colors.brandLip,
-    ...shadow.card,
+    marginTop: -24,
+    ...shadow.raised,
   },
 });

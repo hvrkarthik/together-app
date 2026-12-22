@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
-    "@expo-google-fonts/dm-sans": "^0.4.2",
+    "@expo-google-fonts/geist": "^0.4.2",
+    "@expo-google-fonts/geist-mono": "^0.4.3",
     "@react-native-community/datetimepicker": "^9.2.1",
     "@react-native-ml-kit/text-recognition": "^2.0.0",
     "expo": "~58.1.4",

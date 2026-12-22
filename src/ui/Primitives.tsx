@@ -1,44 +1,45 @@
 import React from 'react';
 import { StyleProp, StyleSheet, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
 
-import { colors, fonts, paletteFor, radius, space, type } from '@/theme/tokens';
-import { Rings } from './Art';
+import { colors, fonts, paletteFor, radius, shadow, space, type } from '@/theme/tokens';
 import { haptic } from './haptics';
 import { Icon } from './Icon';
 import { Tap } from './Tap';
 import { Text } from './Text';
 
-/** True inside a grey Card, so controls placed there switch to white and stay visible. */
+/** True inside a white Card, so quiet controls placed there pick the grey fill. */
 export const OnGreyContext = React.createContext(false);
 
-/** Flat grey surface. Grouped lists sit inside it with hairline dividers. */
+/** A white surface lifted off the canvas. Grouped rows sit inside one. */
 export function Card({ children, style, onPress }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; flat?: boolean }) {
-  if (!onPress) {
-    return (
-      <View style={[styles.card, style]}>
-        <OnGreyContext.Provider value>{children}</OnGreyContext.Provider>
-      </View>
-    );
-  }
+  const body = <OnGreyContext.Provider value>{children}</OnGreyContext.Provider>;
+  if (!onPress) return <View style={[styles.card, style]}>{body}</View>;
   return (
     <Tap onPress={onPress} pressedScale={0.985} style={[styles.card, style]}>
-      <OnGreyContext.Provider value>{children}</OnGreyContext.Provider>
+      {body}
     </Tap>
   );
 }
 
 export function Chip({ label, selected, onPress, icon }: { label: string; selected?: boolean; onPress?: () => void; icon?: string }) {
-  const onGrey = React.useContext(OnGreyContext);
+  const onCard = React.useContext(OnGreyContext);
   return (
     <Tap
       accessibilityRole="button"
       accessibilityState={{ selected: !!selected }}
       onPress={onPress}
       pressedScale={0.94}
-      style={[styles.chip, selected ? styles.chipOn : styles.chipOff, !selected && onGrey && { backgroundColor: colors.surface }]}
+      style={[
+        styles.chip,
+        selected
+          ? { backgroundColor: colors.ink }
+          : onCard
+            ? { backgroundColor: colors.surfaceAlt }
+            : { backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.borderStrong },
+      ]}
     >
-      {icon ? <Icon name={icon} size={15} color={colors.ink} /> : null}
-      <Text variant="smallStrong" style={{ color: colors.ink }}>
+      {icon ? <Icon name={icon} size={15} color={selected ? colors.inkInverse : colors.ink} /> : null}
+      <Text variant="smallStrong" style={{ color: selected ? colors.inkInverse : colors.ink }}>
         {label}
       </Text>
     </Tap>
@@ -50,20 +51,23 @@ export function SectionHeader({ title, action, onAction }: { title: string; acti
     <View style={styles.sectionHeader}>
       <Text variant="section">{title}</Text>
       {action ? (
-        <Tap onPress={onAction} hitSlop={8} pressedScale={0.94} style={styles.sectionAction}>
-          <Text variant="smallStrong">{action}</Text>
+        <Tap onPress={onAction} hitSlop={10} pressedScale={0.94} style={styles.sectionAction}>
+          <Text variant="smallStrong" tone="muted">
+            {action}
+          </Text>
+          <Icon name="ChevronRight" size={15} color={colors.inkFaint} strokeWidth={2} />
         </Tap>
       ) : null}
     </View>
   );
 }
 
-/** Round icon holder. Neutral by default; `solid` fills with the colour's brand tone. */
+/** Round icon holder: a soft tint of the colour by default, filled when solid. */
 export function IconTile({ name, color = 'slate', size = 40, solid }: { name: string; color?: string; size?: number; solid?: boolean }) {
   const p = paletteFor(color);
   return (
-    <View style={[styles.tile, { width: size, height: size, borderRadius: size / 2, backgroundColor: solid ? p.solid : colors.surfaceAlt }]}>
-      <Icon name={name} size={size * 0.48} color={solid ? p.onSolid : colors.ink} strokeWidth={2} />
+    <View style={[styles.tile, { width: size, height: size, borderRadius: size / 2, backgroundColor: solid ? p.solid : p.bg }]}>
+      <Icon name={name} size={size * 0.46} color={solid ? p.onSolid : p.fg} strokeWidth={1.9} />
     </View>
   );
 }
@@ -76,11 +80,11 @@ export function Avatar({ name, size = 32, color, ring }: { name: string; size?: 
     <View
       style={[
         styles.avatar,
-        { width: size, height: size, borderRadius: size / 2, backgroundColor: p.solid },
+        { width: size, height: size, borderRadius: size / 2, backgroundColor: p.bg },
         ring ? { borderWidth: 2, borderColor: ring } : null,
       ]}
     >
-      <Text style={{ color: p.onSolid, fontFamily: fonts.bodySemi, fontSize: size * 0.4 }}>
+      <Text style={{ color: p.fg, fontFamily: fonts.bodyMedium, fontSize: size * 0.4 }}>
         {name.trim().charAt(0).toUpperCase() || '?'}
       </Text>
     </View>
@@ -91,28 +95,31 @@ export function Row({
   icon, color, title, subtitle, trailing, onPress, danger, last, flat, solid,
 }: { icon?: string; color?: string; title: string; subtitle?: string; trailing?: React.ReactNode; onPress?: () => void; danger?: boolean; last?: boolean; flat?: boolean; solid?: boolean }) {
   return (
-    <Tap disabled={!onPress} onPress={onPress} pressedScale={0.99} style={[styles.row, flat && { paddingHorizontal: 0 }, !last && styles.rowDivider]}>
-      {icon ? <IconTile name={icon} color={danger ? 'rose' : color} solid={solid} size={44} /> : null}
-      <View style={{ flex: 1 }}>
-        <Text variant="heading" tone={danger ? 'danger' : 'ink'}>
-          {title}
-        </Text>
-        {subtitle ? (
-          <Text variant="small" tone="muted">
-            {subtitle}
+    <View style={!last ? styles.rowWrap : undefined}>
+      <Tap disabled={!onPress} onPress={onPress} pressedScale={0.99} style={[styles.row, flat && { paddingHorizontal: 0 }]}>
+        {icon ? <IconTile name={icon} color={danger ? 'rose' : color} solid={solid} size={40} /> : null}
+        <View style={styles.rowText}>
+          <Text variant="heading" numberOfLines={1} tone={danger ? 'danger' : 'ink'}>
+            {title}
           </Text>
-        ) : null}
-      </View>
-      {trailing ?? (onPress ? <Icon name="ChevronRight" size={18} color={colors.inkFaint} /> : null)}
-    </Tap>
+          {subtitle ? (
+            <Text variant="small" tone="muted" numberOfLines={1} style={{ marginTop: 1 }}>
+              {subtitle}
+            </Text>
+          ) : null}
+        </View>
+        {trailing ?? (onPress ? <Icon name="ChevronRight" size={17} color={colors.inkFaint} strokeWidth={2} /> : null)}
+      </Tap>
+      {!last ? <View style={[styles.divider, { marginLeft: icon ? 40 + space.md : 0 }]} /> : null}
+    </View>
   );
 }
 
 export function Field({ label, error, style, ...rest }: TextInputProps & { label?: string; error?: string }) {
   const [focus, setFocus] = React.useState(false);
-  const onGrey = React.useContext(OnGreyContext);
+  const onCard = React.useContext(OnGreyContext);
   return (
-    <View style={{ gap: 8 }}>
+    <View style={{ gap: 7 }}>
       {label ? (
         <Text variant="smallStrong" tone="muted">
           {label}
@@ -132,10 +139,10 @@ export function Field({ label, error, style, ...rest }: TextInputProps & { label
         }}
         style={[
           styles.input,
-          onGrey && { backgroundColor: colors.surface },
+          onCard ? { backgroundColor: colors.surfaceAlt, borderColor: 'transparent' } : null,
           focus && styles.inputFocus,
           !!error && { borderColor: colors.danger },
-          rest.multiline && { minHeight: 104, textAlignVertical: 'top', paddingTop: 14 },
+          rest.multiline && { minHeight: 108, textAlignVertical: 'top', paddingTop: 14 },
           style,
         ]}
       />
@@ -148,7 +155,7 @@ export function Field({ label, error, style, ...rest }: TextInputProps & { label
   );
 }
 
-export function Checkbox({ checked, onChange, color = colors.brand }: { checked: boolean; onChange: (v: boolean) => void; color?: string }) {
+export function Checkbox({ checked, onChange, color = colors.ink }: { checked: boolean; onChange: (v: boolean) => void; color?: string }) {
   return (
     <Tap
       accessibilityRole="checkbox"
@@ -160,9 +167,9 @@ export function Checkbox({ checked, onChange, color = colors.brand }: { checked:
         haptic.light();
         onChange(!checked);
       }}
-      style={[styles.checkbox, checked ? { backgroundColor: color, borderColor: color } : { borderColor: '#B9B9B5' }]}
+      style={[styles.checkbox, checked ? { backgroundColor: color, borderColor: color } : { borderColor: colors.borderStrong }]}
     >
-      {checked ? <Icon name="Check" size={15} color={color === colors.brand ? colors.ink : '#fff'} strokeWidth={3.2} /> : null}
+      {checked ? <Icon name="Check" size={14} color={color === colors.brand ? colors.ink : '#fff'} strokeWidth={3} /> : null}
     </Tap>
   );
 }
@@ -173,30 +180,27 @@ export function EmptyState({
   return (
     <View style={styles.empty}>
       <View style={styles.emptyArt}>
-        <Rings size={132} />
-        <View style={styles.emptyIcon}>
-          <Icon name={icon} size={22} color={colors.ink} strokeWidth={2.2} />
-        </View>
+        <Icon name={icon} size={26} color={colors.ink} strokeWidth={1.6} />
       </View>
-      <Text variant="section" center>
+      <Text variant="title" center>
         {title}
       </Text>
       <Text variant="body" tone="muted" center style={{ maxWidth: 290 }}>
         {body}
       </Text>
-      {action ? <View style={{ marginTop: space.md }}>{action}</View> : null}
+      {action ? <View style={{ marginTop: space.lg }}>{action}</View> : null}
     </View>
   );
 }
 
 export function Divider() {
-  return <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: colors.border }} />;
+  return <View style={styles.divider} />;
 }
 
 export function Badge({ label, tone = 'primary' }: { label: string; tone?: 'primary' | 'success' | 'warning' | 'danger' | 'muted' | 'brand' }) {
   const map = {
-    primary: [colors.brand, colors.ink],
-    brand: [colors.brand, colors.ink],
+    primary: [colors.brandSoft, colors.accent],
+    brand: [colors.brandSoft, colors.accent],
     success: [colors.successSoft, colors.success],
     warning: [colors.warningSoft, colors.warning],
     danger: [colors.dangerSoft, colors.danger],
@@ -205,7 +209,7 @@ export function Badge({ label, tone = 'primary' }: { label: string; tone?: 'prim
   const [bg, fg] = map[tone];
   return (
     <View style={[styles.badge, { backgroundColor: bg }]}>
-      <Text variant="caption" style={{ color: fg, fontFamily: fonts.bodySemi }}>
+      <Text variant="caption" style={{ color: fg }}>
         {label}
       </Text>
     </View>
@@ -213,31 +217,45 @@ export function Badge({ label, tone = 'primary' }: { label: string; tone?: 'prim
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surfaceAlt, borderRadius: radius.lg, padding: space.lg },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 38, paddingHorizontal: 16, borderRadius: radius.pill },
-  chipOn: { backgroundColor: colors.brand },
-  chipOff: { backgroundColor: colors.surfaceAlt },
-  sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: space.xxxl, marginBottom: space.md },
-  sectionAction: { backgroundColor: colors.surfaceAlt, paddingHorizontal: 12, height: 30, borderRadius: radius.pill, justifyContent: 'center' },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    padding: space.lg,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+    ...shadow.card,
+  },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 36, paddingHorizontal: 15, borderRadius: radius.pill },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: space.xxl, marginBottom: space.md },
+  sectionAction: { flexDirection: 'row', alignItems: 'center', gap: 1 },
   tile: { alignItems: 'center', justifyContent: 'center' },
   avatar: { alignItems: 'center', justifyContent: 'center' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 14, paddingHorizontal: space.lg },
-  rowDivider: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.borderStrong },
+  rowWrap: {},
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 13, paddingHorizontal: space.lg },
+  rowText: { flex: 1 },
+  divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
   input: {
     ...type.body,
     fontSize: 16,
     color: colors.ink,
-    backgroundColor: colors.surfaceAlt,
-    borderWidth: 1.5,
-    borderColor: 'transparent',
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
     borderRadius: radius.md,
-    paddingHorizontal: 16,
-    height: 54,
+    paddingHorizontal: 15,
+    height: 52,
   },
   inputFocus: { borderColor: colors.ink, backgroundColor: colors.surface },
-  checkbox: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  empty: { alignItems: 'center', gap: space.sm, paddingVertical: space.xxxl * 1.2, paddingHorizontal: space.xl },
-  emptyArt: { marginBottom: space.md, alignItems: 'center', justifyContent: 'center' },
-  emptyIcon: { position: 'absolute', width: 44, height: 44, borderRadius: 22, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: colors.ink },
-  badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, alignSelf: 'flex-start' },
+  checkbox: { width: 24, height: 24, borderRadius: 12, borderWidth: 1.6, alignItems: 'center', justifyContent: 'center' },
+  empty: { alignItems: 'center', gap: space.sm, paddingVertical: space.xxxl, paddingHorizontal: space.xl },
+  emptyArt: {
+    width: 62,
+    height: 62,
+    borderRadius: 31,
+    backgroundColor: colors.surfaceAlt,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: space.md,
+  },
+  badge: { paddingHorizontal: 9, paddingVertical: 3.5, borderRadius: radius.pill, alignSelf: 'flex-start' },
 });

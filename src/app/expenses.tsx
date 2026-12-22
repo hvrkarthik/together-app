@@ -51,7 +51,7 @@ export default function ExpensesReport() {
       <Card style={{ gap: space.lg }}>
         <View>
           <Text variant="small" tone="muted">{t('expenses.report.spent')}</Text>
-          <Text variant="display">{formatMoney(total, currency)}</Text>
+          <Text variant="numeral">{formatMoney(total, currency)}</Text>
         </View>
         <View style={styles.bars}>
           {months.map((m) => (
@@ -110,7 +110,7 @@ export default function ExpensesReport() {
 const styles = StyleSheet.create({
   footer: { padding: space.xl, paddingTop: space.md, backgroundColor: colors.bg },
   monthNav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.md },
-  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: space.sm, height: 110 },
+  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: space.sm, height: 78 },
   barCol: { flex: 1, alignItems: 'center', gap: 6, height: '100%' },
   barTrack: { flex: 1, width: '100%', justifyContent: 'flex-end', alignItems: 'center' },
   bar: { width: '62%', borderRadius: 6 },

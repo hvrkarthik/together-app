@@ -29,7 +29,7 @@ function Key({ icon, label, onPress, disabled, size = 56, tone = 'plain' }: { ic
         disabled && { opacity: 0.35 },
       ]}
     >
-      <Icon name={icon} size={size * 0.38} color={tone === 'plain' || tone === 'ok' ? colors.ink : '#fff'} />
+      <Icon name={icon} size={size * 0.38} color={tone === 'plain' || tone === 'ok' ? colors.ink : '#fff'} strokeWidth={2.2} />
     </Pressable>
   );
 }

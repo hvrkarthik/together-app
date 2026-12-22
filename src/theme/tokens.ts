@@ -1,65 +1,67 @@
 /**
  * Design tokens for Together.
  *
- * Identity: confident black on white (the way the best transport and fintech
- * apps do it), one signature marigold, and saturated colour reserved for the
- * things that belong to people: their spaces. Everything else stays quiet so
- * those moments can carry the personality.
+ * The app is built on a warm off-white canvas with white cards that lift off it
+ * — the way wallets and banking apps separate content — plus near-black ink for
+ * every action and one warm signature colour used sparingly. Amounts are set in
+ * a monospaced face so columns of money line up and read as figures, not text.
  */
 export const colors = {
-  bg: '#FFFFFF',
+  /** app canvas: a warm off-white so white cards read as surfaces */
+  bg: '#F6F6F3',
+  /** card and sheet surface */
   surface: '#FFFFFF',
-  /** neutral fill used for tiles, inputs and grouped rows */
-  surfaceAlt: '#F3F3F2',
-  surfacePressed: '#E9E9E7',
-  border: '#EAEAE8',
-  borderStrong: '#CFCFCB',
+  /** quiet fill for inputs, chips and icon holders */
+  surfaceAlt: '#F1F1ED',
+  surfacePressed: '#E8E8E3',
+  border: '#E9E9E3',
+  borderStrong: '#DCDCD5',
 
-  ink: '#1F2024',
-  inkMuted: '#5F6368',
-  inkFaint: '#80868B',
+  ink: '#17181C',
+  inkMuted: '#6B6F77',
+  inkFaint: '#9A9DA4',
   inkInverse: '#FFFFFF',
-  /** the light hero surface: a pale marigold wash */
-  hero: '#FFF3CB',
-  heroLine: '#F0CF6E',
-  /** deep edge under tactile buttons */
-  brandLip: '#D9A300',
 
-  primary: '#15171C',
-  primaryPressed: '#2A2D33',
-  primarySoft: '#F3F3F2',
+  /** large tinted surfaces (onboarding, featured tiles) */
+  hero: '#FFF4D6',
+  heroLine: '#F2D68B',
 
-  /** signature colour */
-  brand: '#FFC21A',
-  brandPressed: '#F0B000',
-  brandSoft: '#FFF4CF',
+  primary: '#17181C',
+  primaryPressed: '#32343B',
+  primarySoft: '#F1F1ED',
+
+  /** signature colour, used in small doses */
+  brand: '#FFB300',
+  brandPressed: '#E8A100',
+  brandSoft: '#FFF3D4',
+  brandLip: '#C98A00',
 
   /** readable warm text colour for "due soon" states */
-  accent: '#B45F00',
-  accentSoft: '#FFF1D6',
+  accent: '#A96700',
+  accentSoft: '#FFF1DA',
 
-  success: '#0B8A4A',
-  successSoft: '#E1F4EA',
-  warning: '#9A6400',
-  warningSoft: '#FFF1D6',
-  danger: '#D3302B',
-  dangerSoft: '#FDE7E6',
+  success: '#15794F',
+  successSoft: '#E4F2EB',
+  warning: '#946200',
+  warningSoft: '#FDF0D7',
+  danger: '#C8322C',
+  dangerSoft: '#FCE9E8',
 
-  scrim: 'rgba(0,0,0,0.5)',
+  scrim: 'rgba(14,15,18,0.45)',
 } as const;
 
 /**
  * Colour keys are stored on notes and spaces, so the keys never change.
- * fg: for icons and small marks on white. bg: soft tint. solid: full-bleed
- * card colour. onSolid: text that sits on the solid.
+ * fg: icons and small marks on white. bg: soft tint behind them.
+ * solid: full-bleed colour. onSolid: text that sits on the solid.
  */
 export const palette = [
-  { key: 'blue', fg: '#2D4BFF', bg: '#E8ECFF', solid: '#2D4BFF', onSolid: '#FFFFFF' },
-  { key: 'green', fg: '#0B8A4A', bg: '#E1F4EA', solid: '#14B866', onSolid: '#04210F' },
-  { key: 'amber', fg: '#B45F00', bg: '#FFF1D6', solid: '#FFC21A', onSolid: '#000000' },
-  { key: 'rose', fg: '#D6285F', bg: '#FFE6EE', solid: '#FF4F7D', onSolid: '#FFFFFF' },
-  { key: 'teal', fg: '#0A8582', bg: '#DDF3F2', solid: '#12C2BC', onSolid: '#02302F' },
-  { key: 'slate', fg: '#4B5666', bg: '#ECEEF2', solid: '#6B7A90', onSolid: '#FFFFFF' },
+  { key: 'blue', fg: '#2F4FD8', bg: '#E9EDFD', solid: '#3C5BE0', onSolid: '#FFFFFF' },
+  { key: 'green', fg: '#15794F', bg: '#E2F2EA', solid: '#1C8F5E', onSolid: '#FFFFFF' },
+  { key: 'amber', fg: '#A96700', bg: '#FDF0D7', solid: '#E39A05', onSolid: '#FFFFFF' },
+  { key: 'rose', fg: '#C02D5B', bg: '#FCE7EE', solid: '#D63C68', onSolid: '#FFFFFF' },
+  { key: 'teal', fg: '#0A7470', bg: '#DFF1F0', solid: '#0E8C87', onSolid: '#FFFFFF' },
+  { key: 'slate', fg: '#4B5666', bg: '#ECEEF2', solid: '#5B6878', onSolid: '#FFFFFF' },
 ] as const;
 
 export type PaletteKey = (typeof palette)[number]['key'];
@@ -69,53 +71,61 @@ export function paletteFor(key?: string | null) {
 }
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32 } as const;
-export const radius = { sm: 8, md: 14, lg: 20, xl: 28, pill: 999 } as const;
+export const radius = { sm: 10, md: 14, lg: 20, xl: 26, pill: 999 } as const;
 
 export const fonts = {
-  light: 'DMSans_300Light',
-  body: 'DMSans_400Regular',
-  bodyMedium: 'DMSans_500Medium',
-  bodySemi: 'DMSans_500Medium',
-  bodyBold: 'DMSans_600SemiBold',
-  head: 'DMSans_500Medium',
-  headHeavy: 'DMSans_600SemiBold',
+  light: 'Geist_300Light',
+  body: 'Geist_400Regular',
+  bodyMedium: 'Geist_500Medium',
+  bodySemi: 'Geist_500Medium',
+  bodyBold: 'Geist_600SemiBold',
+  head: 'Geist_600SemiBold',
+  headHeavy: 'Geist_600SemiBold',
+  monoLight: 'GeistMono_300Light',
+  mono: 'GeistMono_400Regular',
+  monoMedium: 'GeistMono_500Medium',
 } as const;
 
 /**
- * One light, friendly geometric family. Big numbers go Light (the way Google
- * Pay and Apple Pay show amounts); everything else is Regular or Medium, never
- * bold, so the screen feels calm and lets colour and space do the work.
+ * One grotesque for language, one monospace for money. Nothing heavier than
+ * SemiBold anywhere, so the page stays calm and the hierarchy comes from size,
+ * colour and space rather than weight.
  */
 export const type = {
-  /** one big number, e.g. the balance on Home */
-  hero: { fontFamily: fonts.light, fontSize: 56, lineHeight: 62, letterSpacing: -1.6 },
-  numeral: { fontFamily: fonts.light, fontSize: 34, lineHeight: 40, letterSpacing: -0.8 },
-  display: { fontFamily: fonts.bodyMedium, fontSize: 30, lineHeight: 36, letterSpacing: -0.6 },
-  title: { fontFamily: fonts.bodyMedium, fontSize: 22, lineHeight: 28, letterSpacing: -0.3 },
-  section: { fontFamily: fonts.bodyMedium, fontSize: 18, lineHeight: 24, letterSpacing: -0.2 },
-  heading: { fontFamily: fonts.bodyMedium, fontSize: 16, lineHeight: 22, letterSpacing: -0.05 },
-  body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
-  bodyStrong: { fontFamily: fonts.bodyMedium, fontSize: 15, lineHeight: 22 },
+  /** the one big figure on a screen */
+  hero: { fontFamily: fonts.light, fontSize: 46, lineHeight: 54, letterSpacing: -1.6 },
+  /** secondary figures: totals and balances inside a card */
+  numeral: { fontFamily: fonts.light, fontSize: 30, lineHeight: 36, letterSpacing: -1 },
+  /** an amount inside a list row */
+  money: { fontFamily: fonts.monoMedium, fontSize: 14, lineHeight: 20, letterSpacing: -0.3 },
+  display: { fontFamily: fonts.head, fontSize: 27, lineHeight: 33, letterSpacing: -0.7 },
+  title: { fontFamily: fonts.head, fontSize: 21, lineHeight: 27, letterSpacing: -0.5 },
+  section: { fontFamily: fonts.head, fontSize: 17, lineHeight: 22, letterSpacing: -0.3 },
+  heading: { fontFamily: fonts.bodyMedium, fontSize: 15.5, lineHeight: 21, letterSpacing: -0.2 },
+  body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21, letterSpacing: -0.1 },
+  bodyStrong: { fontFamily: fonts.bodyMedium, fontSize: 15, lineHeight: 21, letterSpacing: -0.1 },
   small: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
   smallStrong: { fontFamily: fonts.bodyMedium, fontSize: 13, lineHeight: 18 },
-  caption: { fontFamily: fonts.bodyMedium, fontSize: 12, lineHeight: 16, letterSpacing: 0.1 },
+  caption: { fontFamily: fonts.bodyMedium, fontSize: 11.5, lineHeight: 15, letterSpacing: 0.1 },
 } as const;
 
 export type TypeVariant = keyof typeof type;
 
 export const shadow = {
+  /** the lift under every white card */
   card: {
-    shadowColor: '#000',
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
+    shadowColor: '#1B1A14',
+    shadowOpacity: 0.05,
+    shadowRadius: 14,
     shadowOffset: { width: 0, height: 4 },
-    elevation: 1,
+    elevation: 2,
   },
+  /** sheets, the floating button and anything that sits above a card */
   raised: {
-    shadowColor: '#000',
-    shadowOpacity: 0.22,
-    shadowRadius: 20,
+    shadowColor: '#15140F',
+    shadowOpacity: 0.16,
+    shadowRadius: 22,
     shadowOffset: { width: 0, height: 10 },
-    elevation: 8,
+    elevation: 10,
   },
 } as const;

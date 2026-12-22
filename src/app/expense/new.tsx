@@ -8,7 +8,7 @@ import { computeShares, splitRemainder, Split, SplitMode } from '@/lib/splits';
 import { useData } from '@/store/data';
 import { useDraft } from '@/store/draft';
 import { useSettings } from '@/store/settings';
-import { colors, fonts, radius, space } from '@/theme/tokens';
+import { colors, fonts, radius, shadow, space } from '@/theme/tokens';
 import { Button } from '@/ui/Button';
 import { Header } from '@/ui/Header';
 import { Icon } from '@/ui/Icon';
@@ -246,14 +246,14 @@ const styles = StyleSheet.create({
   footer: { padding: space.xl, paddingTop: space.md, backgroundColor: colors.bg },
   amountWrap: { alignItems: 'center', paddingVertical: space.xl, gap: 4 },
   amountRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
-  symbol: { fontFamily: fonts.light, fontSize: 34, color: colors.inkFaint },
+  symbol: { fontFamily: fonts.light, fontSize: 32, color: colors.inkFaint },
   amountInput: { fontFamily: fonts.light, fontSize: 56, color: colors.ink, textAlign: 'center', padding: 0 },
-  segment: { flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: radius.md, padding: 3 },
-  segItem: { flex: 1, alignItems: 'center', justifyContent: 'center', height: 36, borderRadius: radius.sm + 1 },
-  splitCard: { backgroundColor: colors.surfaceAlt, borderRadius: radius.lg },
+  segment: { flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: radius.pill, padding: 3 },
+  segItem: { flex: 1, alignItems: 'center', justifyContent: 'center', height: 36, borderRadius: radius.pill },
+  splitCard: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, ...shadow.card },
   splitRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, paddingHorizontal: space.lg },
   divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
-  shareInputWrap: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.bg, borderRadius: 10, paddingHorizontal: 10, height: 38, width: 112 },
-  shareInput: { width: 64, fontFamily: fonts.bodySemi, fontSize: 15, color: colors.ink, textAlign: 'right', padding: 0 },
+  shareInputWrap: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.surfaceAlt, borderRadius: radius.sm, paddingHorizontal: 10, height: 38, width: 112 },
+  shareInput: { width: 64, fontFamily: fonts.mono, fontSize: 15, color: colors.ink, textAlign: 'right', padding: 0 },
   hint: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 });

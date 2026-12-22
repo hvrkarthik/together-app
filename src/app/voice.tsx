@@ -14,7 +14,7 @@ import { Alert, Animated, Easing, Pressable, StyleSheet, View } from 'react-nati
 import { useT } from '@/cms';
 import { persistFile } from '@/lib/files';
 import { useData } from '@/store/data';
-import { colors, space } from '@/theme/tokens';
+import { colors, shadow, space } from '@/theme/tokens';
 import { Button } from '@/ui/Button';
 import { Header } from '@/ui/Header';
 import { haptic } from '@/ui/haptics';
@@ -120,5 +120,5 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.md },
   micWrap: { width: 160, height: 160, alignItems: 'center', justifyContent: 'center', marginVertical: space.xl },
   ring: { position: 'absolute', width: 96, height: 96, borderRadius: 48, backgroundColor: colors.danger },
-  mic: { width: 96, height: 96, borderRadius: 48, backgroundColor: colors.brand, alignItems: 'center', justifyContent: 'center' },
+  mic: { width: 96, height: 96, borderRadius: 48, backgroundColor: colors.brand, alignItems: 'center', justifyContent: 'center', borderWidth: 8, borderColor: colors.brandSoft, ...shadow.card },
 });

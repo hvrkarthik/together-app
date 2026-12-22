@@ -9,7 +9,7 @@ import { colors, radius, space, type } from '@/theme/tokens';
 import { Button } from '@/ui/Button';
 import { Header } from '@/ui/Header';
 import { Icon } from '@/ui/Icon';
-import { Chip, EmptyState } from '@/ui/Primitives';
+import { Card, Chip, EmptyState } from '@/ui/Primitives';
 import { Screen } from '@/ui/Screen';
 import { Tap } from '@/ui/Tap';
 
@@ -73,11 +73,13 @@ export default function NotesTab() {
         <View style={{ width: space.xl - space.sm }} />
       </ScrollView>
 
-      <View style={{ marginTop: space.sm }}>
-        {visible.map((n) => (
-          <NoteCard key={n.id} note={n} onPress={() => router.push(`/note/${n.id}`)} />
-        ))}
-      </View>
+      {visible.length > 0 ? (
+        <Card style={styles.list}>
+          {visible.map((n, i) => (
+            <NoteCard key={n.id} note={n} onPress={() => router.push(`/note/${n.id}`)} last={i === visible.length - 1} />
+          ))}
+        </Card>
+      ) : null}
 
       {visible.length === 0 ? (
         <EmptyState
@@ -105,10 +107,13 @@ const styles = StyleSheet.create({
     gap: 10,
     height: 52,
     paddingHorizontal: 16,
-    borderRadius: radius.md,
-    backgroundColor: colors.surfaceAlt,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surface,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
     marginBottom: space.md,
   },
+  list: { marginTop: space.sm, padding: 0, paddingHorizontal: space.lg },
   searchInput: { flex: 1, ...type.body, fontSize: 16, color: colors.ink, height: 52 },
   filters: { gap: space.sm, paddingVertical: 2 },
 });

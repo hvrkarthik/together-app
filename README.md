@@ -117,12 +117,6 @@ __tests__/      unit tests
 docs/           design, CMS, publishing, store listing, roadmap
 ```
 
-## Cost
-
-Nothing here is on a trial or a paid tier: Expo and React Native, SQLite, ML Kit
-running on the device, Lucide icons, Geist from Google Fonts, and GitHub for the
-repository, CI and the content host. The builds are local, not EAS.
-
 ## Licence
 
 MIT, see [LICENSE](LICENSE).

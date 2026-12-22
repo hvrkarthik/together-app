@@ -121,9 +121,7 @@ docs/           design, CMS, publishing, store listing, roadmap
 
 Nothing here is on a trial or a paid tier: Expo and React Native, SQLite, ML Kit
 running on the device, Lucide icons, Geist from Google Fonts, and GitHub for the
-repository, CI and the content host. The builds are local, not EAS. The only
-money involved anywhere is Google's one-off registration fee for a Play Console
-account, which is Google's charge and not a dependency of this project.
+repository, CI and the content host. The builds are local, not EAS.
 
 ## Licence
 
